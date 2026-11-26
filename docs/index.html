@@ -20,9 +20,23 @@
   body { margin: 0; color: var(--fg); background: var(--bg);
     font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
   .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
-  header.wrap { text-align: center; padding: 120px 24px 64px; }
-  h1 { font-size: clamp(26px, 3.2vw, 34px); line-height: 1.3; margin: 0 auto 40px; max-width: 960px; letter-spacing: -0.01em; text-wrap: balance; }
-  h1 .name { color: var(--accent); }
+  header.hero { position: relative; overflow: hidden; text-align: center; padding: 132px 0 72px;
+    background:
+      radial-gradient(42% 60% at 18% 18%, rgba(54,121,189,.13), transparent 70%),
+      radial-gradient(38% 55% at 84% 12%, rgba(224,134,42,.12), transparent 70%),
+      radial-gradient(50% 60% at 50% 95%, rgba(58,156,150,.10), transparent 70%),
+      linear-gradient(#fbfcfe, #ffffff 85%); }
+  .hero .rose { position: absolute; left: 50%; top: 26px; width: 520px; max-width: 120vw; transform: translateX(-50%);
+    opacity: .07; pointer-events: none; }
+  .hero .wrap { position: relative; }
+  h1 { margin: 0 auto 30px; font-weight: 800; }
+  h1 .name { display: block; font-size: clamp(52px, 9vw, 96px); line-height: 1.02; letter-spacing: -0.04em;
+    background: linear-gradient(100deg, #2b66ad 0%, #3679bd 28%, #3A9C96 62%, #E0862A 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .06em; }
+  h1 .rest { display: block; max-width: 820px; margin: 18px auto 0; font-size: clamp(21px, 2.7vw, 31px);
+    line-height: 1.32; font-weight: 650; letter-spacing: -0.015em; color: #1d2330; text-wrap: balance; }
+  .rule { width: 72px; height: 3px; margin: 0 auto 30px; border-radius: 3px;
+    background: linear-gradient(90deg, #3679bd, #3A9C96, #E0862A); }
   .authors { font-size: 19px; margin: 0 0 12px; }
   .authors { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 24px; }
   .authors span { white-space: nowrap; }
@@ -60,7 +74,10 @@
     body { font-size: 16px; }
     .stats { grid-template-columns: repeat(2, 1fr); }
     .authors { gap: 4px 16px; }
-    header.wrap { padding: 72px 20px 44px; }
+    header.hero { padding: 84px 0 48px; }
+    .hero .rose { width: 340px; top: 40px; opacity: .06; }
+    h1 .name { font-size: clamp(40px, 13vw, 56px); }
+    h1 .rest { margin-top: 12px; }
     section { padding: 44px 0; }
     figure.framed img { padding: 10px; }
   }
@@ -68,8 +85,16 @@
 </head>
 <body>
 
-<header class="wrap">
-  <h1><span class="name">PlayCompass</span>: Recursive <span style="white-space:nowrap">Self-Improvement</span> for Game Generation with Visually Grounded Evolving Rubrics</h1>
+<header class="hero">
+<svg class="rose" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="#1d2330" stroke-width="0.8">
+  <circle cx="100" cy="100" r="96"/><circle cx="100" cy="100" r="78"/><circle cx="100" cy="100" r="40"/>
+  <g stroke-width="0.5"><line x1="100" y1="100" x2="196.0" y2="100.0"/><line x1="100" y1="100" x2="192.7" y2="124.8"/><line x1="100" y1="100" x2="183.1" y2="148.0"/><line x1="100" y1="100" x2="167.9" y2="167.9"/><line x1="100" y1="100" x2="148.0" y2="183.1"/><line x1="100" y1="100" x2="124.8" y2="192.7"/><line x1="100" y1="100" x2="100.0" y2="196.0"/><line x1="100" y1="100" x2="75.2" y2="192.7"/><line x1="100" y1="100" x2="52.0" y2="183.1"/><line x1="100" y1="100" x2="32.1" y2="167.9"/><line x1="100" y1="100" x2="16.9" y2="148.0"/><line x1="100" y1="100" x2="7.3" y2="124.8"/><line x1="100" y1="100" x2="4.0" y2="100.0"/><line x1="100" y1="100" x2="7.3" y2="75.2"/><line x1="100" y1="100" x2="16.9" y2="52.0"/><line x1="100" y1="100" x2="32.1" y2="32.1"/><line x1="100" y1="100" x2="52.0" y2="16.9"/><line x1="100" y1="100" x2="75.2" y2="7.3"/><line x1="100" y1="100" x2="100.0" y2="4.0"/><line x1="100" y1="100" x2="124.8" y2="7.3"/><line x1="100" y1="100" x2="148.0" y2="16.9"/><line x1="100" y1="100" x2="167.9" y2="32.1"/><line x1="100" y1="100" x2="183.1" y2="52.0"/><line x1="100" y1="100" x2="192.7" y2="75.2"/></g>
+  <path d="M100 6 L112 100 L100 194 L88 100 Z M6 100 L100 88 L194 100 L100 112 Z" fill="#1d2330" fill-opacity="0.35"/>
+  <path d="M100 34 L106 100 L100 166 L94 100 Z M34 100 L100 94 L166 100 L100 106 Z" transform="rotate(45 100 100)" fill="#1d2330" fill-opacity="0.2"/>
+</svg>
+<div class="wrap">
+  <h1><span class="name">PlayCompass:</span><span class="rest">Recursive <span style="white-space:nowrap">Self-Improvement</span> for Game Generation with Visually Grounded Evolving Rubrics</span></h1>
+  <div class="rule" aria-hidden="true"></div>
   <p class="authors"><span>Fuxiang Zhai<sup>1</sup></span><span>Sixiang Chen<sup>1</sup></span><span>Tengjun Huang<sup>1</sup></span><span>Lei Zhu<sup>1,2,*</sup></span></p>
   <p class="affil"><sup>1</sup>The Hong Kong University of Science and Technology (Guangzhou)<br><sup>2</sup>The Hong Kong University of Science and Technology</p>
   <p class="affil corr">* Corresponding author</p>
@@ -84,6 +109,7 @@
     <a class="btn" href="https://github.com/fuxiangzhai/PlayCompass">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>Code</a>
   </div>
+</div>
 </header>
 
 <section class="teaser">
