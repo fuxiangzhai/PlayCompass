@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PlayCompass: Recursive Self-Improvement for Game Generation with Visually Grounded Evolving Rubrics</title>
+<meta name="description" content="PlayCompass is a training-free framework that improves coding-agent games by evolving visually grounded rubrics from gameplay frames.">
+<meta property="og:title" content="PlayCompass: Recursive Self-Improvement for Game Generation with Visually Grounded Evolving Rubrics">
+<meta property="og:description" content="A training-free framework that refines a game together with its target rubric, using gameplay frames to propose and verify improvement targets.">
+<meta property="og:image" content="https://fuxiangzhai.github.io/PlayCompass/static/images/teaser.webp">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
+<style>
+  :root {
+    --fg: #1d2330; --muted: #5b6475; --accent: #3679bd; --accent-dark: #285f96;
+    --bg: #ffffff; --soft: #f4f6f9; --line: #e1e5eb; --maxw: 980px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; color: var(--fg); background: var(--bg);
+    font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+  header.wrap { text-align: center; padding: 120px 24px 64px; }
+  h1 { font-size: clamp(28px, 4.2vw, 42px); line-height: 1.2; margin: 0 0 6px; letter-spacing: -0.01em; margin-bottom: 12px; }
+  h1 .name { color: var(--accent); }
+  .subtitle { font-size: clamp(18px, 2.4vw, 23px); color: var(--muted); margin: 0 0 40px; font-weight: 500; }
+  .authors { font-size: 19px; margin: 0 0 12px; }
+  .authors span { margin: 0 12px; white-space: nowrap; }
+  .affil { color: var(--muted); margin: 6px 0 4px; line-height: 1.7; }
+  .affil.corr { font-size: 14px; margin-top: 2px; }
+  .email { color: var(--muted); font-size: 15px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 36px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 20px; border-radius: 999px;
+    background: var(--fg); color: #fff; text-decoration: none; font-weight: 600; font-size: 15px; }
+  .btn:hover { background: #3a4254; }
+  .btn svg { width: 18px; height: 18px; fill: currentColor; }
+  section { padding: 64px 0; }
+  section.soft { background: var(--soft); }
+  section.teaser { padding-top: 0; }
+  h2 { font-size: 28px; text-align: center; margin: 0 0 32px; }
+  h3 { font-size: 20px; margin: 26px 0 8px; }
+  p { margin: 0 0 14px; }
+  .abstract p { text-align: justify; hyphens: auto; }
+  figure { margin: 0 0 8px; }
+  figure img, figure video { width: 100%; height: auto; display: block; border-radius: 8px; background: #fff; }
+  figure.framed img { border: 1px solid var(--line); padding: 24px; }
+  figcaption { color: var(--muted); font-size: 15px; margin-top: 16px; line-height: 1.6; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 8px 0 26px; }
+  .stat { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 16px 12px; text-align: center; }
+  .stat b { display: block; font-size: 30px; color: var(--accent-dark); line-height: 1.2; }
+  .stat span { font-size: 14px; color: var(--muted); line-height: 1.4; display: block; margin-top: 4px; }
+  .note { font-size: 14px; color: var(--muted); border-left: 3px solid var(--line); padding-left: 12px; }
+  ol.steps { padding-left: 22px; margin-top: 36px; } ol.steps li { margin-bottom: 8px; }
+  pre { background: #1f2430; color: #e6e9ef; padding: 16px 18px; border-radius: 8px; overflow-x: auto;
+    font-size: 14px; line-height: 1.5; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  a { color: var(--accent); }
+  footer { text-align: center; color: var(--muted); font-size: 14px; padding: 30px 0 46px; }
+  @media (max-width: 720px) {
+    body { font-size: 16px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .authors span { margin: 0 8px; }
+    header.wrap { padding: 72px 20px 44px; }
+    section { padding: 44px 0; }
+    figure.framed img { padding: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <h1><span class="name">PlayCompass</span>: Recursive Self-Improvement for Game Generation</h1>
+  <p class="subtitle">with Visually Grounded Evolving Rubrics</p>
+  <p class="authors"><span>Fuxiang Zhai<sup>1</sup></span><span>Sixiang Chen<sup>1</sup></span><span>Tengjun Huang<sup>1</sup></span><span>Lei Zhu<sup>1,2,*</sup></span></p>
+  <p class="affil"><sup>1</sup>The Hong Kong University of Science and Technology (Guangzhou)<br><sup>2</sup>The Hong Kong University of Science and Technology</p>
+  <p class="affil corr">* Corresponding author</p>
+  <p class="email">fzhai598@connect.hkust-gz.edu.cn</p>
+  <div class="buttons">
+    <a class="btn" href="static/PlayCompass.pdf">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5L13 3.5zM8 13v2h8v-2H8zm0 4v2h5v-2H8z"/></svg>Paper</a>
+    <!-- After the arXiv announcement, replace XXXX.XXXXX and uncomment:
+    <a class="btn" href="https://arxiv.org/abs/XXXX.XXXXX">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v2H4zm0 4h10v2H4zm0 4h16v2H4zm0 4h10v2H4z"/></svg>arXiv</a>
+    -->
+    <a class="btn" href="https://github.com/fuxiangzhai/PlayCompass">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>Code</a>
+  </div>
+</header>
+
+<section class="teaser">
+  <div class="wrap">
+    <figure>
+      <img src="static/images/teaser.webp" alt="PlayCompass overview: evolving rubrics, game evolution over three rounds, and quantitative results" width="2400" height="985">
+      <figcaption><b>PlayCompass improves games by evolving visually grounded rubrics.</b>
+        (a) Rubrics evolve from replay frames and theme-library guidance to steer game revision.
+        (b) Two Native games improve in just three PlayCompass rounds. The rightmost versions add art assets, are generated illustrations, and are not scored.
+        (c) Across 55 tasks, PlayCompass gains 14.0 points over Native and outperforms the fixed-rubric loop by 5.4 points with 32% lower median billable token use (task means over two development runs for PlayCompass and the fixed-rubric loop).</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="soft abstract">
+  <div class="wrap">
+    <h2>Abstract</h2>
+    <p>Coding agents can turn text briefs into playable games whose initial builds often lack content depth and visual polish. A fixed rubric can miss opportunities for improvement that emerge as a game changes, and short gameplay recordings can omit the states needed to verify an improvement.</p>
+    <p>We present <b>PlayCompass</b>, a training-free framework for recursive game development that pairs a fixed anchor rubric for core requirements with an evolving rubric for improvement targets. Each round, PlayCompass uses gameplay frames from the current build to propose new targets and check which targets have been met. It ranks open targets using a theme library distilled from scored tasks outside the evaluation set and frozen before evaluation. After each accepted revision, showcase demos capture the core loop and changes to inform the next rubric update.</p>
+    <p>On 55 GameCraft-Bench tasks with one model in every role, PlayCompass improves the native coding agent on every task, by 14.0 points on average, and outperforms a fixed-rubric loop by 5.4 points with 32% fewer tokens; human raters prefer its games on 25 of 30 tasks.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Method</h2>
+    <figure class="framed">
+      <img src="static/images/pipeline.webp" alt="PlayCompass pipeline: play and inspect, evolve rubric, revise, present" width="2400" height="1048" loading="lazy">
+      <figcaption><b>PlayCompass evolves the game and its target rubric together.</b> Gameplay frames guide target proposal and review, and a frozen theme library guides target proposal and ranking. The designer turns selected criteria into a development plan and an acceptance contract that specifies what should appear on screen and how to reach it. Showcase replays from the retained build provide fresh visual evidence for the next rubric update. In round 3 of <code>rhythm-garden</code>, similar result cards (left) motivate target #11 (center); Water Waltz and Birdsong Echo replays (right) show distinct result-card illustrations in at least two activities, satisfying the criterion. The gray panel shows generated illustrations, not results.</figcaption>
+    </figure>
+    <ol class="steps">
+      <li><b>Anchor rubric.</b> A fixed rubric written from the game brief keeps the core requirements in view and guides repairs.</li>
+      <li><b>Evolving rubric.</b> Each round, a reviewer reads gameplay frames from the current build, proposes new improvement targets, and checks which open targets are met. Each pass or fail cites supporting frames or log lines.</li>
+      <li><b>Theme library.</b> Open targets are ranked with 23 reusable, genre-tagged themes. The themes come from comparing higher- and lower-scoring versions of public tasks outside the evaluation set, and the library is frozen before evaluation.</li>
+      <li><b>Revise and present.</b> The coding agent pursues the selected targets. After each accepted revision, a presenter records showcase demos of the core loop and the visible changes, and their replays supply the evidence for the next rubric update.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="soft">
+  <div class="wrap">
+    <h2>Results</h2>
+    <div class="stats">
+      <div class="stat"><b>+14.0</b><span>points over the native coding agent, which improves on all 55 tasks</span></div>
+      <div class="stat"><b>+5.4</b><span>points over Fixed-Verify, a fixed-rubric refinement loop</span></div>
+      <div class="stat"><b>&minus;32%</b><span>median billable tokens per task compared with Fixed-Verify</span></div>
+      <div class="stat"><b>25 / 30</b><span>tasks preferred by human raters in a blind video study</span></div>
+    </div>
+    <figure class="framed">
+      <img src="static/images/radar_main.webp" alt="Category profiles of final versions and of PlayCompass after each round" width="2400" height="1217" loading="lazy">
+      <figcaption><b>Category profiles</b> (task means, points; each axis spans 20 points). (a) Final versions on the 55 main tasks; numbers give PlayCompass minus Fixed-Verify. (b) PlayCompass after each round on the 24 ablation tasks; numbers give final minus start.</figcaption>
+    </figure>
+  </div>
+</section>
+
+
+<section class="soft">
+  <div class="wrap">
+    <h2>BibTeX</h2>
+<pre><code>@misc{zhai2026playcompass,
+  title  = {PlayCompass: Recursive Self-Improvement for Game Generation
+            with Visually Grounded Evolving Rubrics},
+  author = {Zhai, Fuxiang and Chen, Sixiang and Huang, Tengjun and Zhu, Lei},
+  year   = {2026}
+}</code></pre>
+  </div>
+</section>
+
+<footer class="wrap">
+  GameCraft-Bench is released under Apache-2.0 and the Godot engine under MIT.
+</footer>
+
+</body>
+</html>
