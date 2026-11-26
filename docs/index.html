@@ -21,11 +21,11 @@
     font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
   .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
   header.wrap { text-align: center; padding: 120px 24px 64px; }
-  h1 { font-size: clamp(28px, 4.2vw, 42px); line-height: 1.2; margin: 0 0 6px; letter-spacing: -0.01em; margin-bottom: 12px; }
+  h1 { font-size: clamp(26px, 3.2vw, 34px); line-height: 1.3; margin: 0 auto 40px; max-width: 960px; letter-spacing: -0.01em; text-wrap: balance; }
   h1 .name { color: var(--accent); }
-  .subtitle { font-size: clamp(18px, 2.4vw, 23px); color: var(--muted); margin: 0 0 40px; font-weight: 500; }
   .authors { font-size: 19px; margin: 0 0 12px; }
-  .authors span { margin: 0 12px; white-space: nowrap; }
+  .authors { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 24px; }
+  .authors span { white-space: nowrap; }
   .affil { color: var(--muted); margin: 6px 0 4px; line-height: 1.7; }
   .affil.corr { font-size: 14px; margin-top: 2px; }
   .email { color: var(--muted); font-size: 15px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
@@ -59,7 +59,7 @@
   @media (max-width: 720px) {
     body { font-size: 16px; }
     .stats { grid-template-columns: repeat(2, 1fr); }
-    .authors span { margin: 0 8px; }
+    .authors { gap: 4px 16px; }
     header.wrap { padding: 72px 20px 44px; }
     section { padding: 44px 0; }
     figure.framed img { padding: 10px; }
@@ -69,8 +69,7 @@
 <body>
 
 <header class="wrap">
-  <h1><span class="name">PlayCompass</span>: Recursive Self-Improvement for Game Generation</h1>
-  <p class="subtitle">with Visually Grounded Evolving Rubrics</p>
+  <h1><span class="name">PlayCompass</span>: Recursive <span style="white-space:nowrap">Self-Improvement</span> for Game Generation with Visually Grounded Evolving Rubrics</h1>
   <p class="authors"><span>Fuxiang Zhai<sup>1</sup></span><span>Sixiang Chen<sup>1</sup></span><span>Tengjun Huang<sup>1</sup></span><span>Lei Zhu<sup>1,2,*</sup></span></p>
   <p class="affil"><sup>1</sup>The Hong Kong University of Science and Technology (Guangzhou)<br><sup>2</sup>The Hong Kong University of Science and Technology</p>
   <p class="affil corr">* Corresponding author</p>
@@ -145,8 +144,7 @@
   <div class="wrap">
     <h2>BibTeX</h2>
 <pre><code>@misc{zhai2026playcompass,
-  title  = {PlayCompass: Recursive Self-Improvement for Game Generation
-            with Visually Grounded Evolving Rubrics},
+  title  = {PlayCompass: Recursive Self-Improvement for Game Generation with Visually Grounded Evolving Rubrics},
   author = {Zhai, Fuxiang and Chen, Sixiang and Huang, Tengjun and Zhu, Lei},
   year   = {2026}
 }</code></pre>
