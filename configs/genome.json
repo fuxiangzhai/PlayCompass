@@ -1,0 +1,21 @@
+{
+  "version": "g000",
+  "stages": [
+    {
+      "operation": "extract_constraints",
+      "instruction": "Extract explicit requirements, controls, state transitions, and visible feedback. Do not invent requirements."
+    },
+    {
+      "operation": "draft_criteria",
+      "instruction": "Create atomic, observable, nonduplicated criteria grounded in the task. Prioritize functioning mechanics and complete state transitions."
+    },
+    {
+      "operation": "audit_coverage",
+      "instruction": "Check coverage against every explicit requirement, add missing temporal/state-reset checks, and remove speculative or redundant criteria."
+    },
+    {
+      "operation": "emit_rubric",
+      "instruction": "Output a bounded rubric and executable keyboard/mouse probes. Insufficient evidence is distinct from failure. Screenshot before/after a state transition."
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 100" width="560" height="100" role="img" aria-label="PlayCompass">
+  <defs>
+    <linearGradient id="bezel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c9a87c"/>
+      <stop offset="50%" stop-color="#9e7b52"/>
+      <stop offset="100%" stop-color="#6e5336"/>
+    </linearGradient>
+    <radialGradient id="dial" cx="42%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="#fdfaf2"/>
+      <stop offset="75%" stop-color="#f2e9d8"/>
+      <stop offset="100%" stop-color="#e3d5bc"/>
+    </radialGradient>
+    <linearGradient id="wordmark" x1="0%" y1="0%" x2="100%" y2="10%">
+      <stop offset="0%" stop-color="#2e7d6f"/>
+      <stop offset="48%" stop-color="#3c6fa6"/>
+      <stop offset="100%" stop-color="#c97a32"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Compass icon matching the PlayCompass pipeline style -->
+  <g transform="translate(64, 50)">
+    <circle cx="0" cy="2" r="35" fill="#000000" fill-opacity="0.10"/>
+    <circle cx="0" cy="0" r="35" fill="url(#bezel)" stroke="#4a3a2b" stroke-width="2.4"/>
+    <circle cx="0" cy="0" r="28.5" fill="url(#dial)" stroke="#7c664e" stroke-width="1.2"/>
+    <circle cx="0" cy="0" r="22" fill="none" stroke="#b9a88d" stroke-width="0.9" stroke-dasharray="2 3"/>
+    <g stroke="#5a4a3a" stroke-linecap="round">
+      <line x1="0" y1="-26" x2="0" y2="-20.5" stroke-width="2.2"/>
+      <line x1="0" y1="20.5" x2="0" y2="26" stroke-width="1.8"/>
+      <line x1="20.5" y1="0" x2="26" y2="0" stroke-width="1.8"/>
+      <line x1="-26" y1="0" x2="-20.5" y2="0" stroke-width="1.8"/>
+    </g>
+    <g stroke="#8c7a64" stroke-width="1.2" stroke-linecap="round">
+      <line x1="15" y1="-15" x2="18.2" y2="-18.2"/>
+      <line x1="-15" y1="-15" x2="-18.2" y2="-18.2"/>
+      <line x1="15" y1="15" x2="18.2" y2="18.2"/>
+      <line x1="-15" y1="15" x2="-18.2" y2="18.2"/>
+    </g>
+    <g transform="rotate(38)">
+      <polygon points="0,-21 5.4,0 -5.4,0" fill="#c9563c" stroke="#5a2a1e" stroke-width="1" stroke-linejoin="round"/>
+      <polygon points="0,21 5.4,0 -5.4,0" fill="#476c94" stroke="#2a3f57" stroke-width="1" stroke-linejoin="round"/>
+      <circle cx="0" cy="0" r="4" fill="#e6cfa3" stroke="#4a3a2b" stroke-width="1.4"/>
+      <circle cx="0" cy="0" r="1.4" fill="#6e5336"/>
+    </g>
+  </g>
+
+  <!-- Stylized gradient wordmark -->
+  <text x="116" y="68"
+        font-family="'Avenir Next', 'Trebuchet MS', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
+        font-size="64"
+        font-weight="800"
+        letter-spacing="-1.5"
+        fill="url(#wordmark)">PlayCompass</text>
+</svg>

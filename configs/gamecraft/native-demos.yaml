@@ -1,0 +1,57 @@
+# Native+Demos: round 0 only (loop.rounds 0), starting from the imported native Codex game.
+# Writes round0_package.json (initial rubric, frozen probes, Player suite, base evidence and review) once per task;
+# Fixed-Verify and PlayCompass reuse it, so all methods differ only after round 0. Its base checkpoint, exported with
+# the presenter's showcase demos, is the Native+Demos result. The launch block is read only by scripts/gamecraft/batch.py.
+base: configs/default.yaml
+runtime:
+  timeout_s: 300
+  stage_timeouts:
+    import: 80
+    runtime: 210
+mode: live
+loop:
+  max_source_chars: 300000
+  patience: 4
+  build_repairs: 3
+  unknown_targets: true
+  rounds: 0
+selection:
+  unknown_neutral: true
+  rubric_gain_breaks_ties: true
+  conflict_tiebreak: true
+  citation_repair: true
+  non_inferiority: true
+  relaxed_acceptance: true
+  relaxed_max_round: 3
+api:
+  timeout_s: 600
+  http_retries: 6
+  http_backoff_s: 15
+  outage_wait_s: 14400
+  extra_body:
+    reasoning_effort: high
+  role_extra_body:
+    reviewer:
+      reasoning_effort: high
+evaluation:
+  compact_logs: true
+  category_weights: official
+  showcase:
+    enabled: true
+    carry: 3
+    replay_workers: 3
+    motion_strip: 4
+assets:
+  enabled: true
+  max_listing_files: 1000
+scenarios:
+  enabled: true
+player:
+  max_repair_seconds: 7200
+environment_retry:
+  max_extra_seconds: 9000
+launch:
+  shared_base:
+    arm: native
+  seeds:
+  - 0

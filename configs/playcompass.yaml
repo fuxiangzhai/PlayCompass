@@ -1,0 +1,78 @@
+base: configs/default.yaml
+runtime:
+  timeout_s: 300
+  stage_timeouts:
+    import: 80
+    runtime: 210
+mode: live
+loop:
+  parallel_observation: true
+  max_source_chars: 300000
+  patience: 4
+  build_repairs: 3
+  unknown_targets: true
+  expansion_every: 2
+  quality_rounds: true
+  rounds: 3
+selection:
+  lean: true
+  mode: accept_all
+  paired: false
+  unknown_neutral: true
+  rubric_gain_breaks_ties: true
+  conflict_tiebreak: true
+  citation_repair: true
+  non_inferiority: true
+  relaxed_acceptance: true
+  relaxed_max_round: 3
+  retrospective:
+    enabled: false
+    max_versions: 5
+api:
+  timeout_s: 600
+  http_retries: 6
+  http_backoff_s: 15
+  outage_wait_s: 14400
+  extra_body:
+    reasoning_effort: high
+  role_extra_body:
+    reviewer:
+      reasoning_effort: high
+evaluation:
+  compact_logs: true
+  category_weights: official
+  showcase:
+    enabled: true
+    carry: 3
+    replay_workers: 3
+    motion_strip: 4
+assets:
+  enabled: true
+  max_listing_files: 1000
+scenarios:
+  enabled: true
+player:
+  max_repair_seconds: 7200
+environment_retry:
+  max_extra_seconds: 9000
+developer:
+  engine: codex
+  timeout_s: 1200
+  max_sessions: 3
+  contract: true
+diagnostics:
+  evidence_agent:
+    enabled: true
+    timeout_s: 360
+    max_traces_per_round: 3
+    max_total_traces: 6
+    frames_per_trace: 2
+targets:
+  enabled: true
+  size: 8
+  max_new: 4
+  categories: [ART]
+  themes: data/themes/themes-v1.json
+  themes_sha256: b9efb2bdda5b8b57d612d194bc208cbc81e54bcc89c0f1764463ec94209527ef
+  core_demo: true
+  art_first: true

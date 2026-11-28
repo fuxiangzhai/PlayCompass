@@ -1,0 +1,24 @@
+--- a/gamecraft_bench/local_env.py
++++ b/gamecraft_bench/local_env.py
+@@ -151,6 +151,9 @@
+             if p == prefix or p.startswith(prefix + "/"):
+                 root = self._host_path_for_prefix(prefix)
+                 return root / p[len(prefix):].lstrip("/")
++        # PlayCompass runtime copy: /tmp inside the namespace is the per-trial runtime tmp dir.
++        if p == "/tmp" or p.startswith("/tmp/"):
++            return self._runtime_tmp / p[len("/tmp"):].lstrip("/")
+         # Fallback: stash unknown absolute paths under sandbox/_root/...
+         return self._sandbox / "_root" / p.lstrip("/")
+ 
+@@ -439,7 +442,10 @@
+                 continue
+             steps.append(f"mkdir -p {shlex.quote(target)}")
+             steps.append(
+-                f"mount --bind -o ro {shlex.quote(str(cfg_src.resolve()))} {shlex.quote(target)}"
++                # PlayCompass runtime copy: keep nosuid,nodev when remounting read-only inside the
++                # nested user namespace of the outer bwrap sandbox.
++                f"mount --bind {shlex.quote(str(cfg_src.resolve()))} {shlex.quote(target)} && "
++                f"mount -o remount,bind,ro,nosuid,nodev {shlex.quote(target)}"
+             )
+ 
+         steps.append(f"cd {shlex.quote(inner_cwd)}")

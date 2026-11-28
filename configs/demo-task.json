@@ -1,0 +1,42 @@
+{
+  "id": "restart-demo",
+  "specification": "Create a 2D game with left/right movement, a red hazard that causes game over, and Enter to restart. Start with 3 lives. Restart must restore 3 lives and the original player position. Display current lives, controls, and a clear game-over state.",
+  "initial_project": "templates/restart_demo",
+  "probes": [
+    {
+      "id": "death-restart",
+      "purpose": "Move into the hazard, observe game over, press Enter, verify life reset and continued movement.",
+      "seed": 42,
+      "actions": [
+        {
+          "key": "wait",
+          "frames": 15
+        },
+        {
+          "key": "right",
+          "frames": 75
+        },
+        {
+          "key": "wait",
+          "frames": 15
+        },
+        {
+          "key": "enter",
+          "frames": 1
+        },
+        {
+          "key": "wait",
+          "frames": 29
+        },
+        {
+          "key": "right",
+          "frames": 15
+        },
+        {
+          "key": "wait",
+          "frames": 15
+        }
+      ]
+    }
+  ]
+}

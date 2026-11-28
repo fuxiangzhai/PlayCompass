@@ -1,0 +1,13 @@
+# PlayCompass in the batch experiment: configs/playcompass.yaml, started from the shared native game and round-0
+# package, two runs per task. The launch block is read only by scripts/gamecraft/batch.py.
+base: configs/playcompass.yaml
+launch:
+  shared_base:
+    arm: native
+    seed: 0
+  round0:
+    arm: native-demos
+    seed: 0
+  seeds:
+  - 0
+  - 1

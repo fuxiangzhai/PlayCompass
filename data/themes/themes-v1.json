@@ -1,0 +1,441 @@
+{
+  "protocol": "public-theme-library-v1",
+  "status": "frozen",
+  "frozen_at": "2026-10-31T20:12:22.206253+00:00",
+  "validation": {
+    "coverage": 0.792,
+    "coverage_swapped": 0.042,
+    "gate": {
+      "coverage": 0.5,
+      "margin": 0.25
+    },
+    "passed": true,
+    "pairs": 24
+  },
+  "leak_allowed": [
+    "animations",
+    "appearance",
+    "atmosphere",
+    "backgrounds",
+    "behaviors",
+    "belong",
+    "boundary",
+    "checkpoints",
+    "classes",
+    "competing",
+    "custom",
+    "deployed",
+    "descriptions",
+    "design",
+    "dialogs",
+    "equipped",
+    "expression",
+    "gauges",
+    "geometric",
+    "grids",
+    "grouped",
+    "highlighted",
+    "improved",
+    "interface",
+    "introducing",
+    "invalid",
+    "label",
+    "layered",
+    "linked",
+    "material",
+    "mixed",
+    "mixing",
+    "modes",
+    "obvious",
+    "onward",
+    "panels",
+    "parts",
+    "party",
+    "passage",
+    "playfield",
+    "proportions",
+    "purchase",
+    "purchased",
+    "react",
+    "reaction",
+    "recurring",
+    "rosters",
+    "setting",
+    "strategic",
+    "textures",
+    "tradeoffs",
+    "transitions",
+    "treat",
+    "unknown",
+    "unmistakable",
+    "views"
+  ],
+  "train_tasks": [
+    "gamecraft-idle-spell-tower",
+    "gamecraft-openworld-beast-tamer",
+    "gamecraft-openworld-fishing",
+    "gamecraft-platformer-arcborne",
+    "gamecraft-platformer-cozy-harbor-delivery",
+    "gamecraft-platformer-vessel-of-hallownest",
+    "gamecraft-puzzle-goo-architect",
+    "gamecraft-racing-terrain-climb",
+    "gamecraft-roguelike-word-spell",
+    "gamecraft-shooter-bullet-cathedral",
+    "gamecraft-simulation-transit-web",
+    "gamecraft-strategy-ant-colony",
+    "gamecraft-strategy-auto-chess",
+    "gamecraft-strategy-skirmish",
+    "gamecraft-tycoon-dungeon-master",
+    "gamecraft-tycoon-garden-ecosystem-keeper",
+    "gamecraft-visualnovel-debate-club"
+  ],
+  "themes": [
+    {
+      "id": "THEME-CONTENT-01",
+      "category": "CONTENT",
+      "theme": "Build broad rosters in which each entry has an authored silhouette and a gameplay identity expressed through behavior, statistics, habitat, or function; avoid name-only variants and recolors.",
+      "observable_evidence": "A roster and active-play view show several entries with different artwork, role descriptions, statistics, animations, effects, or behaviors that visibly change how each is used or encountered.",
+      "genres": [
+        "openworld",
+        "puzzle",
+        "racing",
+        "shooter",
+        "tycoon",
+        "visualnovel"
+      ],
+      "prior": 0.931,
+      "support_tasks": 7,
+      "support_pairs": 12
+    },
+    {
+      "id": "THEME-CONTENT-02",
+      "category": "CONTENT",
+      "theme": "Author each environment or scenario as a distinct gameplay space, changing terrain, atmosphere, local content, physical rules, and planning constraints rather than only its label or palette.",
+      "observable_evidence": "Side-by-side views show different terrain structures, scenery, lighting, boundaries, hazards, forces, inhabitants, and starting layouts, with each setting requiring a visibly different route or strategy.",
+      "genres": [
+        "openworld",
+        "platformer",
+        "puzzle",
+        "simulation",
+        "strategy"
+      ],
+      "prior": 1.163,
+      "support_tasks": 6,
+      "support_pairs": 14
+    },
+    {
+      "id": "THEME-CONTENT-03",
+      "category": "CONTENT",
+      "theme": "Escalate encounters by introducing and mixing distinct threat roles, patterns, and pressures instead of merely increasing the quantity or statistics of one repeated obstacle.",
+      "observable_evidence": "A later encounter visibly combines multiple silhouettes and threat behaviors—such as movement hazards, ranged pressure, durable blockers, environmental stress, or control effects—that demand different responses.",
+      "genres": [
+        "platformer",
+        "shooter",
+        "simulation",
+        "strategy",
+        "tycoon"
+      ],
+      "prior": 0.993,
+      "support_tasks": 7,
+      "support_pairs": 13
+    },
+    {
+      "id": "THEME-CONTENT-04",
+      "category": "CONTENT",
+      "theme": "Structure large-scale play as a connected sequence of traversable regions, rooms, or stages, and make the player's current position and available onward routes legible.",
+      "observable_evidence": "Gameplay shows a reachable passage or continuous boundary into another area, while a map, stage tracker, doorway, or route display communicates how the current space fits into the larger progression.",
+      "genres": [
+        "openworld",
+        "platformer",
+        "shooter"
+      ],
+      "prior": 1.144,
+      "support_tasks": 4,
+      "support_pairs": 8
+    },
+    {
+      "id": "THEME-CONTENT-05",
+      "category": "CONTENT",
+      "theme": "Build long-term progression as a visible economy of multiple paths, tiers, compounding growth, and persistent benefits rather than a single decorative purchase button.",
+      "observable_evidence": "A progression screen shows several priced options, tier or timer states, escalating costs, completed or equipped selections, and a changed balance; later play visibly reflects the purchased benefit or permanent multiplier.",
+      "genres": [
+        "idle",
+        "platformer",
+        "racing",
+        "simulation",
+        "strategy"
+      ],
+      "prior": 1.252,
+      "support_tasks": 5,
+      "support_pairs": 15
+    },
+    {
+      "id": "THEME-CONTENT-06",
+      "category": "CONTENT",
+      "theme": "Expose the breadth of persistent content through collection logs, campaign maps, and record screens that distinguish unknown, unlocked, completed, and mastered states.",
+      "observable_evidence": "A tracker shows placeholders or locked entries beside revealed content, count and completion progress, saved records or milestones, and an immediate state change after a discovery, completion, or improved result.",
+      "genres": [
+        "openworld",
+        "racing",
+        "shooter"
+      ],
+      "prior": 1.073,
+      "support_tasks": 4,
+      "support_pairs": 7
+    },
+    {
+      "id": "THEME-CONTENT-07",
+      "category": "CONTENT",
+      "theme": "Render autonomous activity as a complete cause-and-effect loop in which an agent acts on a visible target and immediately changes a tracked system.",
+      "observable_evidence": "The same frame or short sequence shows an active agent, its target, movement or impact feedback, a changed target state, and a linked reward, production, protection, growth, or penalty indicator.",
+      "genres": [
+        "idle",
+        "tycoon"
+      ],
+      "prior": 1.289,
+      "support_tasks": 2,
+      "support_pairs": 6
+    },
+    {
+      "id": "THEME-CONTENT-08",
+      "category": "CONTENT",
+      "theme": "Turn choices into enforced tradeoffs through limited capacity, explicit costs, opportunity loss, competing objectives, or penalties for an incorrect commitment.",
+      "observable_evidence": "A decision view presents mutually meaningful alternatives and their costs; selection changes resources or state, while a full capacity, forgone option, unmet threat, or incorrect choice produces clear rejection or penalty feedback.",
+      "genres": [
+        "platformer",
+        "roguelike",
+        "simulation",
+        "strategy",
+        "visualnovel"
+      ],
+      "prior": 0.762,
+      "support_tasks": 5,
+      "support_pairs": 11
+    },
+    {
+      "id": "THEME-CONTENT-09",
+      "category": "CONTENT",
+      "theme": "Close each run with a state-derived performance summary and preserve key records so the player can evaluate strategy, understand the outcome, and compare later attempts.",
+      "observable_evidence": "A dedicated result screen shows a clear success or failure state, several metrics derived from the completed run, a saved best or milestone where relevant, and an obvious restart or continuation action.",
+      "genres": [
+        "racing",
+        "simulation",
+        "tycoon"
+      ],
+      "prior": 0.893,
+      "support_tasks": 3,
+      "support_pairs": 5
+    },
+    {
+      "id": "THEME-CONTENT-10",
+      "category": "CONTENT",
+      "theme": "Make composition itself a strategic layer by giving content types visible synergies, preferred assignments, thresholds, or structural dependencies that reward deliberate combinations.",
+      "observable_evidence": "A deployed or built combination activates a highlighted bonus, connection, area effect, threshold, or assignment benefit, with a tracker or playfield effect explaining why the combined pieces outperform isolated choices.",
+      "genres": [
+        "puzzle",
+        "strategy",
+        "tycoon"
+      ],
+      "prior": 0.763,
+      "support_tasks": 4,
+      "support_pairs": 8
+    },
+    {
+      "id": "THEME-ART-01",
+      "category": "ART",
+      "theme": "Carry one authored visual language across gameplay, scenery, interface, progression, and outcome screens using shared shape language, line treatment, palette, lighting, typography, and decorative motifs.",
+      "observable_evidence": "Screens from different parts of the game visibly belong together: assets share rendering quality and recurring motifs, while placeholder geometry, default widgets, and abruptly mismatched panels are absent.",
+      "genres": [
+        "any"
+      ],
+      "prior": 1.5,
+      "support_tasks": 8,
+      "support_pairs": 18
+    },
+    {
+      "id": "THEME-ART-02",
+      "category": "ART",
+      "theme": "Build environments from material-specific textures, authored edges, props, lighting, and depth-separated scenery rather than flat fills, exposed grids, or plain geometric platforms.",
+      "observable_evidence": "The playfield shows textured surfaces, irregular or illustrated boundaries, distinct material treatments, environmental props, and foreground or background layers that establish depth and place.",
+      "genres": [
+        "openworld",
+        "platformer",
+        "puzzle",
+        "racing",
+        "strategy",
+        "tycoon",
+        "visualnovel"
+      ],
+      "prior": 1.421,
+      "support_tasks": 9,
+      "support_pairs": 21
+    },
+    {
+      "id": "THEME-ART-03",
+      "category": "ART",
+      "theme": "Design important actors and gameplay variants silhouette-first so roles, factions, species, and special classes remain recognizable at normal play scale without labels or color swaps.",
+      "observable_evidence": "A mixed group of actors can be distinguished by body shape, proportions, posture, equipment, ornamentation, and faction styling even when names and labels are hidden.",
+      "genres": [
+        "idle",
+        "openworld",
+        "roguelike",
+        "simulation",
+        "strategy",
+        "tycoon",
+        "visualnovel"
+      ],
+      "prior": 1.05,
+      "support_tasks": 9,
+      "support_pairs": 20
+    },
+    {
+      "id": "THEME-ART-04",
+      "category": "ART",
+      "theme": "Create a complete themed interface kit—frames, icons, meters, buttons, typography, spacing, warnings, and dialog states—and apply it consistently to every interactive screen.",
+      "observable_evidence": "HUDs, menus, cards, dialogs, and results use coordinated borders, fonts, pictorial icons, hierarchy, and state styling; no raw engine controls or unadorned rectangular panels remain.",
+      "genres": [
+        "any"
+      ],
+      "prior": 1.162,
+      "support_tasks": 8,
+      "support_pairs": 22
+    },
+    {
+      "id": "THEME-ART-05",
+      "category": "ART",
+      "theme": "Animate the complete action loop with anticipation, motion, contact, reaction, and resolution cues, including distinct feedback for rewards, warnings, failed inputs, and invalid actions.",
+      "observable_evidence": "An action visibly produces staged motion, a trail or cast effect, impact particles, a target reaction, and a settling reward or failure cue instead of only changing position, statistics, or HUD text.",
+      "genres": [
+        "idle",
+        "platformer",
+        "puzzle",
+        "roguelike",
+        "visualnovel"
+      ],
+      "prior": 0.864,
+      "support_tasks": 7,
+      "support_pairs": 18
+    },
+    {
+      "id": "THEME-ART-06",
+      "category": "ART",
+      "theme": "Give characters and interactive pieces authored visual states for stress, emotion, damage, defeat, and progression so changing condition is expressed through pose, deformation, expression, or form.",
+      "observable_evidence": "Entities visibly stretch under load, react to hits, change expression under pressure, adopt defeat poses, or gain a substantially evolved appearance after upgrading rather than showing only revised text or numbers.",
+      "genres": [
+        "platformer",
+        "puzzle",
+        "roguelike",
+        "strategy",
+        "visualnovel"
+      ],
+      "prior": 0.812,
+      "support_tasks": 5,
+      "support_pairs": 10
+    },
+    {
+      "id": "THEME-ART-07",
+      "category": "ART",
+      "theme": "Treat title, selection, transition, and result screens as illustrated world-building compositions rather than utility text layered over flat backgrounds.",
+      "observable_evidence": "A non-gameplay screen contains staged subjects, layered thematic scenery, polished title or result typography, decorative framing, and an unmistakable custom-styled primary control that matches gameplay art.",
+      "genres": [
+        "openworld",
+        "platformer",
+        "racing",
+        "simulation",
+        "strategy",
+        "tycoon"
+      ],
+      "prior": 1.391,
+      "support_tasks": 6,
+      "support_pairs": 17
+    },
+    {
+      "id": "THEME-ART-08",
+      "category": "ART",
+      "theme": "Encode the function of zones, obstacles, objectives, interactables, and collectible information in their form, material, machinery, props, and iconography instead of depending on explanatory labels.",
+      "observable_evidence": "Functional areas have unique floors and props, obstacles suggest their material and behavior, objectives resemble purposeful machinery, and interactables or evidence use recognizable object art and distinctive frames.",
+      "genres": [
+        "openworld",
+        "platformer",
+        "puzzle",
+        "roguelike",
+        "simulation",
+        "strategy",
+        "tycoon",
+        "visualnovel"
+      ],
+      "prior": 1.438,
+      "support_tasks": 8,
+      "support_pairs": 17
+    },
+    {
+      "id": "THEME-FVIS-01",
+      "category": "FVIS",
+      "theme": "Carry player acquisitions, resources, upgrades, and solved-world states visibly across transitions so each session reads as one continuous progression rather than disconnected scenes.",
+      "observable_evidence": "Later areas or encounters still display the established party, resources, upgrades, completed objectives, and newly unlocked content without an unexplained reset.",
+      "genres": [
+        "openworld",
+        "roguelike"
+      ],
+      "prior": 1.5,
+      "support_tasks": 2,
+      "support_pairs": 4
+    },
+    {
+      "id": "THEME-FVIS-02",
+      "category": "FVIS",
+      "theme": "Use a designed, non-overlapping HUD that keeps all decision-critical state visible at once through distinct panels, icons, bars, badges, and gauges.",
+      "observable_evidence": "A gameplay screenshot simultaneously shows current status, progress, resources, modes or choices, and available actions in clearly separated themed regions with no clipping or obstruction.",
+      "genres": [
+        "platformer",
+        "strategy",
+        "visualnovel"
+      ],
+      "prior": 0.57,
+      "support_tasks": 3,
+      "support_pairs": 4
+    },
+    {
+      "id": "THEME-FVIS-03",
+      "category": "FVIS",
+      "theme": "Wrap gameplay in a complete themed interface flow with a clear entry action, structured selection or routing screens, and outcome screens that make the next destination unmistakable.",
+      "observable_evidence": "Title, selection, transition, and completion screens share a visual identity and provide a prominent primary action such as start, continue, replay, or choose the next destination.",
+      "genres": [
+        "platformer",
+        "puzzle",
+        "roguelike"
+      ],
+      "prior": 0.5,
+      "support_tasks": 3,
+      "support_pairs": 3
+    },
+    {
+      "id": "THEME-FVIS-04",
+      "category": "FVIS",
+      "theme": "Show major actions as visible cause-and-effect sequences, including the changed object or state, immediate audiovisual impact, and a readable resolution indicator.",
+      "observable_evidence": "Purchases, placement, upgrades, attacks, abilities, or puzzle interactions visibly alter the relevant object and status display instead of jumping silently to the resulting state.",
+      "genres": [
+        "strategy",
+        "openworld"
+      ],
+      "prior": 1.5,
+      "support_tasks": 2,
+      "support_pairs": 5
+    },
+    {
+      "id": "THEME-FVIS-05",
+      "category": "FVIS",
+      "theme": "Visualize macro-progression on both gameplay and navigation screens so players can see where they are, what has been completed, and what harder content has opened next.",
+      "observable_evidence": "Stage markers, grouped content, route nodes, checkpoints, restored areas, or progress gauges distinguish completed, current, locked, and newly available content.",
+      "genres": [
+        "openworld",
+        "platformer",
+        "puzzle",
+        "roguelike"
+      ],
+      "prior": 1.284,
+      "support_tasks": 4,
+      "support_pairs": 6
+    }
+  ]
+}

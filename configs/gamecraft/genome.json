@@ -1,0 +1,21 @@
+{
+  "version": "g000-gamecraft-categories",
+  "stages": [
+    {
+      "operation": "extract_constraints",
+      "instruction": "Extract explicit requirements, controls, state transitions, and visible feedback. Do not invent requirements."
+    },
+    {
+      "operation": "draft_criteria",
+      "instruction": "Create atomic, observable, nonduplicated criteria grounded in the task. Cover all four publicly named GameCraft-Bench quality categories with comparable total weight: (1) core mechanics - controls, rules and state transitions work; (2) content depth - the specified amount and variety of content is present and reachable: levels, enemies, items, choices, progression, win/lose and ending states; (3) functional visuals - game state, feedback and UI are readable on screen; (4) art and presentation - a cohesive art style using real sprites/tiles/fonts/audio rather than placeholder shapes, title and end screens, polish. Do not let mechanics dominate the weight; every explicit content requirement in the task deserves a criterion."
+    },
+    {
+      "operation": "audit_coverage",
+      "instruction": "Check coverage against every explicit requirement, add missing temporal/state-reset checks, and remove speculative or redundant criteria. Confirm each of the four categories (core mechanics, content depth, functional visuals, art and presentation) has criteria and comparable weight; late content must be checkable through a declared scenario or a probe that reaches it."
+    },
+    {
+      "operation": "emit_rubric",
+      "instruction": "Output a bounded rubric and executable keyboard/mouse probes. Insufficient evidence is distinct from failure. Screenshot before/after a state transition."
+    }
+  ]
+}

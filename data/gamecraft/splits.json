@@ -1,0 +1,436 @@
+{
+  "name": "playcompass-gamecraft-splits",
+  "version": 1,
+  "description": "Main evaluation tasks (55, all 15 genres) and the six development tasks used while building the pipeline. native_tier is the rank tertile of the Native official score in our runs (20 low, 18 mid, 17 high); analyze.py recomputes tertiles from your own Native scores. instruction_sha256 is the SHA-256 of the upstream instruction.md.",
+  "source": {
+    "repository": "https://github.com/tongxuluo/gamecraft-bench",
+    "commit": "a43347534374df9a0c1a6c001aa9380862783f6d",
+    "path": "tasks"
+  },
+  "main": [
+    {
+      "task": "cardgame-autobattler",
+      "id": "gamecraft-cardgame-autobattler",
+      "genre": "cardgame",
+      "native_tier": "high",
+      "instruction_sha256": "ad638bef26281b0fc18e865f31ce5638762cd95bc8d100b4ea421a104972dfe5"
+    },
+    {
+      "task": "cardgame-inscription-dark",
+      "id": "gamecraft-cardgame-inscription-dark",
+      "genre": "cardgame",
+      "native_tier": "low",
+      "instruction_sha256": "e9db58f8d282d4e11439dfdd26fc645e37305018654f5c6f5d93c00feee7f586"
+    },
+    {
+      "task": "cardgame-poker-roguelike",
+      "id": "gamecraft-cardgame-poker-roguelike",
+      "genre": "cardgame",
+      "native_tier": "low",
+      "instruction_sha256": "99fd3ef4c49445415ae5469757c58a5b18ff9c90bcd2736d05d9b63397f0eb23"
+    },
+    {
+      "task": "cardgame-spire-descent",
+      "id": "gamecraft-cardgame-spire-descent",
+      "genre": "cardgame",
+      "native_tier": "low",
+      "instruction_sha256": "0d6416bc1eb62bf5cd554fbc5f8b4cdcc54f099ef1ff85836a9fc61355a443b9"
+    },
+    {
+      "task": "horror-dollhouse",
+      "id": "gamecraft-horror-dollhouse",
+      "genre": "horror",
+      "native_tier": "high",
+      "instruction_sha256": "8f4e03807d600762cd62284832379b53c0e1a86dedd8cb5ad05824dac8537bc8"
+    },
+    {
+      "task": "horror-floor-13",
+      "id": "gamecraft-horror-floor-13",
+      "genre": "horror",
+      "native_tier": "low",
+      "instruction_sha256": "16f945d2d9c2a08dab13e905036e62be67ccd799bd4df1f340d6737e56022b84"
+    },
+    {
+      "task": "horror-lighthouse",
+      "id": "gamecraft-horror-lighthouse",
+      "genre": "horror",
+      "native_tier": "mid",
+      "instruction_sha256": "f904a323629bcd6589aad48e282c75f47d122f1444a34e4a4af69f5455a4be71"
+    },
+    {
+      "task": "idle-ant-empire",
+      "id": "gamecraft-idle-ant-empire",
+      "genre": "idle",
+      "native_tier": "high",
+      "instruction_sha256": "2b8d7f8895a7728f123d72e0a85993027fd26a327619cc45e46256b7e6537e24"
+    },
+    {
+      "task": "idle-dungeon-guild",
+      "id": "gamecraft-idle-dungeon-guild",
+      "genre": "idle",
+      "native_tier": "mid",
+      "instruction_sha256": "25510729cc151c36c4687de76a8e1d2660b1d24cef746046d2f7e816ef5d379a"
+    },
+    {
+      "task": "idle-factory-planet",
+      "id": "gamecraft-idle-factory-planet",
+      "genre": "idle",
+      "native_tier": "high",
+      "instruction_sha256": "ba53cebe7bfdec07c209ea215bc3a2c7d48c4a2b896bcb5ec2ece1bfdfe0e27b"
+    },
+    {
+      "task": "openworld-airship-trader",
+      "id": "gamecraft-openworld-airship-trader",
+      "genre": "openworld",
+      "native_tier": "low",
+      "instruction_sha256": "f3a06d291df53bcb4bf2a6977e9415072e3cb3ea0c289388dc9d6a1458aa3a55"
+    },
+    {
+      "task": "openworld-archaeology",
+      "id": "gamecraft-openworld-archaeology",
+      "genre": "openworld",
+      "native_tier": "low",
+      "instruction_sha256": "053b29e4e31dfa1855161560a673cc4f3b9ac6629bf31631a8f66683b9496551"
+    },
+    {
+      "task": "openworld-bounty",
+      "id": "gamecraft-openworld-bounty",
+      "genre": "openworld",
+      "native_tier": "mid",
+      "instruction_sha256": "73133a6c7e930337c4663987e83c28eb57754b1bc526925904cfbd1cc31145d6"
+    },
+    {
+      "task": "openworld-sky-islands",
+      "id": "gamecraft-openworld-sky-islands",
+      "genre": "openworld",
+      "native_tier": "low",
+      "instruction_sha256": "4278ed3da5d09195e235f188c5bf33918e84291b241c2dc23267edc03ed22b8d"
+    },
+    {
+      "task": "platformer-ivory-beats",
+      "id": "gamecraft-platformer-ivory-beats",
+      "genre": "platformer",
+      "native_tier": "low",
+      "instruction_sha256": "dca16dc75348a492953ff66279ef7c099dc5936ef27c92d5653af807d66cd18e"
+    },
+    {
+      "task": "platformer-momentum-lab",
+      "id": "gamecraft-platformer-momentum-lab",
+      "genre": "platformer",
+      "native_tier": "mid",
+      "instruction_sha256": "4dd92a0e13c1228162bbc8a6293c9e889ce25d27984908fb80f77b08418351fe"
+    },
+    {
+      "task": "platformer-thunder-valkyrie",
+      "id": "gamecraft-platformer-thunder-valkyrie",
+      "genre": "platformer",
+      "native_tier": "mid",
+      "instruction_sha256": "86a4b1868c00f612297576355cf9db1a67661413b404a874ed94643d6caa06ff"
+    },
+    {
+      "task": "puzzle-circuit-wizard",
+      "id": "gamecraft-puzzle-circuit-wizard",
+      "genre": "puzzle",
+      "native_tier": "low",
+      "instruction_sha256": "bd966ba2bf03b59cd7095755f47a6f33ecec6ebae2075180bf1c6506e56888ac"
+    },
+    {
+      "task": "puzzle-lemming-factory",
+      "id": "gamecraft-puzzle-lemming-factory",
+      "genre": "puzzle",
+      "native_tier": "mid",
+      "instruction_sha256": "677118c33de35307453b25ecf07e9b379b8b6d1595ad80f0d84d87ea97db9238"
+    },
+    {
+      "task": "puzzle-pipe-crisis",
+      "id": "gamecraft-puzzle-pipe-crisis",
+      "genre": "puzzle",
+      "native_tier": "low",
+      "instruction_sha256": "a0dc54b55ac006f29bb257872481c394024cf22c348a2cb560e41bd11a23c68a"
+    },
+    {
+      "task": "puzzle-portal-lab",
+      "id": "gamecraft-puzzle-portal-lab",
+      "genre": "puzzle",
+      "native_tier": "mid",
+      "instruction_sha256": "383027aea38188d5af662e0d1984048df08a949fad3e3ef7f7c6d7fde533eea3"
+    },
+    {
+      "task": "puzzle-sokoban-dungeon",
+      "id": "gamecraft-puzzle-sokoban-dungeon",
+      "genre": "puzzle",
+      "native_tier": "high",
+      "instruction_sha256": "41ecd97b1c08868b6265db43d80e2839b5eac58f35a2ab7915decd9ba68bf7f8"
+    },
+    {
+      "task": "racing-drift-circuit",
+      "id": "gamecraft-racing-drift-circuit",
+      "genre": "racing",
+      "native_tier": "low",
+      "instruction_sha256": "7e7afeea667ef37476c031f547804f8d2bc07a2e831e02c750bad4ed2adff2ea"
+    },
+    {
+      "task": "racing-rocket-trials",
+      "id": "gamecraft-racing-rocket-trials",
+      "genre": "racing",
+      "native_tier": "mid",
+      "instruction_sha256": "e76727abff669542a594085201524391222c2dc6e0a8762feeebbdb7fd95ef35"
+    },
+    {
+      "task": "racing-trick-runner",
+      "id": "gamecraft-racing-trick-runner",
+      "genre": "racing",
+      "native_tier": "low",
+      "instruction_sha256": "209c137d4e371e12ba51fcc48d37d06f67e16a3773685a7710cf75c0daa70970"
+    },
+    {
+      "task": "rhythm-beat-dungeon",
+      "id": "gamecraft-rhythm-beat-dungeon",
+      "genre": "rhythm",
+      "native_tier": "mid",
+      "instruction_sha256": "2f029a1f757f4c58cea4d37375c5c8633100ca7d25818d300dbfb974277d7106"
+    },
+    {
+      "task": "rhythm-dj-arena",
+      "id": "gamecraft-rhythm-dj-arena",
+      "genre": "rhythm",
+      "native_tier": "mid",
+      "instruction_sha256": "64930a93921ae95a3f138d14747759f5f4c558ecd972c33db910bcff97e2aaac"
+    },
+    {
+      "task": "rhythm-garden",
+      "id": "gamecraft-rhythm-garden",
+      "genre": "rhythm",
+      "native_tier": "mid",
+      "instruction_sha256": "1e0905455a564d8465faaa1279030f419ebea2ce2fea53f2176061ca730b2a1b"
+    },
+    {
+      "task": "rhythm-note-highway",
+      "id": "gamecraft-rhythm-note-highway",
+      "genre": "rhythm",
+      "native_tier": "high",
+      "instruction_sha256": "6bdc14d9ef37e04e1d58729a8b49ee10262cc45fca9c23daa9b1cbdb698d1837"
+    },
+    {
+      "task": "roguelike-action-void-harvest",
+      "id": "gamecraft-roguelike-action-void-harvest",
+      "genre": "roguelike",
+      "native_tier": "mid",
+      "instruction_sha256": "93f7d106f6f821448dd51a67121a596e21faca81b090320b4528768b759f61c8"
+    },
+    {
+      "task": "roguelike-breach-tactics",
+      "id": "gamecraft-roguelike-breach-tactics",
+      "genre": "roguelike",
+      "native_tier": "high",
+      "instruction_sha256": "75da753a75a8c50e1197a0117fbc43840b58114f1e5255b7408ccaee60cd5fbf"
+    },
+    {
+      "task": "roguelike-dungeon-shop",
+      "id": "gamecraft-roguelike-dungeon-shop",
+      "genre": "roguelike",
+      "native_tier": "low",
+      "instruction_sha256": "d1884620b01699baa60be035487b89c66dcd82bc6350008fa54c3b9fed6aa999"
+    },
+    {
+      "task": "roguelike-potion-craft",
+      "id": "gamecraft-roguelike-potion-craft",
+      "genre": "roguelike",
+      "native_tier": "low",
+      "instruction_sha256": "7f472be8e4796beba9aec97d3e8cd2d1da20110cff3bf7244a2c0c1835364e8b"
+    },
+    {
+      "task": "shooter-mech-sortie",
+      "id": "gamecraft-shooter-mech-sortie",
+      "genre": "shooter",
+      "native_tier": "high",
+      "instruction_sha256": "68bbde67560c16b19d7db6bc0f1f41c0748f5bdcaed575482bc312c39234dd43"
+    },
+    {
+      "task": "shooter-void-patrol",
+      "id": "gamecraft-shooter-void-patrol",
+      "genre": "shooter",
+      "native_tier": "high",
+      "instruction_sha256": "36cbaef3aa8c6af83d351cfd379721315466b82c806ede0c4b85d546f98f62b0"
+    },
+    {
+      "task": "shooter-wave-commander",
+      "id": "gamecraft-shooter-wave-commander",
+      "genre": "shooter",
+      "native_tier": "high",
+      "instruction_sha256": "4b71a40284082a3a784d1a71eca765ecb8ac60f7ff5c108c06d7d4534eee95af"
+    },
+    {
+      "task": "simulation-air-control",
+      "id": "gamecraft-simulation-air-control",
+      "genre": "simulation",
+      "native_tier": "low",
+      "instruction_sha256": "c047e99b05afe6256c620e9683001fe5d2925c696523535752938c06e63d0f8f"
+    },
+    {
+      "task": "simulation-border-check",
+      "id": "gamecraft-simulation-border-check",
+      "genre": "simulation",
+      "native_tier": "high",
+      "instruction_sha256": "48bd4d419b1106d5eb1c32dc8e3eb00d98b08f36c513ee7d510607ac4386d121"
+    },
+    {
+      "task": "simulation-space-station",
+      "id": "gamecraft-simulation-space-station",
+      "genre": "simulation",
+      "native_tier": "mid",
+      "instruction_sha256": "4c074e0b601f791354e3c82c3868d03c3703911d86274e0a0c2e27755a1e6931"
+    },
+    {
+      "task": "sports-archery-quest",
+      "id": "gamecraft-sports-archery-quest",
+      "genre": "sports",
+      "native_tier": "low",
+      "instruction_sha256": "641c60c5e27916edce82dc163b809aed56c0f1c84350fb159560b46f2c47c044"
+    },
+    {
+      "task": "sports-fishing-tournament",
+      "id": "gamecraft-sports-fishing-tournament",
+      "genre": "sports",
+      "native_tier": "mid",
+      "instruction_sha256": "68e2222af495e8cafc0d6ebdc6fbc271240b7ac8a380097746ff8a764cce54ca"
+    },
+    {
+      "task": "sports-skateboard-park",
+      "id": "gamecraft-sports-skateboard-park",
+      "genre": "sports",
+      "native_tier": "high",
+      "instruction_sha256": "98c0f1511798042b573eb556452fd16a2aec12bef400e656286f93882e6a8a8e"
+    },
+    {
+      "task": "strategy-beastclash",
+      "id": "gamecraft-strategy-beastclash",
+      "genre": "strategy",
+      "native_tier": "high",
+      "instruction_sha256": "0dbe72e1de4c34518bfcb6456bc9fe0346ef5566bbfcc0f408b9bd70e6382674"
+    },
+    {
+      "task": "strategy-chess-variant",
+      "id": "gamecraft-strategy-chess-variant",
+      "genre": "strategy",
+      "native_tier": "low",
+      "instruction_sha256": "788a7bee07f5e962b1977995b809e94b23137209bcbd162d09fc70a0f306d70d"
+    },
+    {
+      "task": "strategy-robot-factory",
+      "id": "gamecraft-strategy-robot-factory",
+      "genre": "strategy",
+      "native_tier": "low",
+      "instruction_sha256": "d5ad2d1cf450efe642f08c6f5aa48519d355c355ca0ab89f12c3e66ab3e06462"
+    },
+    {
+      "task": "strategy-spell-tactics",
+      "id": "gamecraft-strategy-spell-tactics",
+      "genre": "strategy",
+      "native_tier": "mid",
+      "instruction_sha256": "71693226733cd416c4128a83c9c14f87ef42a9981bb98d223c406ad84e081acc"
+    },
+    {
+      "task": "strategy-towerdefense",
+      "id": "gamecraft-strategy-towerdefense",
+      "genre": "strategy",
+      "native_tier": "high",
+      "instruction_sha256": "2247dc051da8a97c1b49b9b007530b2462d850de39a3ddfa83620e89d656be1e"
+    },
+    {
+      "task": "tycoon-music-label",
+      "id": "gamecraft-tycoon-music-label",
+      "genre": "tycoon",
+      "native_tier": "mid",
+      "instruction_sha256": "5696453cf6019ca54d21cf770caba231702202d27d2d3c88b2b7cced62c451c5"
+    },
+    {
+      "task": "tycoon-pirate-port",
+      "id": "gamecraft-tycoon-pirate-port",
+      "genre": "tycoon",
+      "native_tier": "high",
+      "instruction_sha256": "83b4d43ec7c76278fe07e7a129ed132ee14fc5006815cd30c49266ee1fb12c46"
+    },
+    {
+      "task": "tycoon-space-colony",
+      "id": "gamecraft-tycoon-space-colony",
+      "genre": "tycoon",
+      "native_tier": "high",
+      "instruction_sha256": "6101fb0065afa461b47d5bf19644d67e03ccdffccb91e414d101df30ffd2e206"
+    },
+    {
+      "task": "tycoon-wildhaven",
+      "id": "gamecraft-tycoon-wildhaven",
+      "genre": "tycoon",
+      "native_tier": "mid",
+      "instruction_sha256": "8c06e0743e5a68bbaeed9db3f005ecfbea4c9247bf2bba5824f089aed015f49f"
+    },
+    {
+      "task": "visualnovel-arcaneacademy",
+      "id": "gamecraft-visualnovel-arcaneacademy",
+      "genre": "visualnovel",
+      "native_tier": "mid",
+      "instruction_sha256": "27fcd37b692b303b1d2889b09659017edb35a3233345333f0d9acbaa87098e65"
+    },
+    {
+      "task": "visualnovel-detective-noir",
+      "id": "gamecraft-visualnovel-detective-noir",
+      "genre": "visualnovel",
+      "native_tier": "low",
+      "instruction_sha256": "6f06236bc510a3c0cac1f3837e089464c451100f49a0836fef64a646df919897"
+    },
+    {
+      "task": "visualnovel-grimfable",
+      "id": "gamecraft-visualnovel-grimfable",
+      "genre": "visualnovel",
+      "native_tier": "high",
+      "instruction_sha256": "6e38cb06c32edf9bcf85d8578688edb34d08ae8adc312e55da65762d3d826f29"
+    },
+    {
+      "task": "visualnovel-time-paradox",
+      "id": "gamecraft-visualnovel-time-paradox",
+      "genre": "visualnovel",
+      "native_tier": "low",
+      "instruction_sha256": "1dfc037496c7b517d516d56a7d125bea94266f6fade14f7d3399d0e1173dd05a"
+    }
+  ],
+  "dev": [
+    {
+      "task": "horror-signal-lost",
+      "id": "gamecraft-horror-signal-lost",
+      "genre": "horror",
+      "instruction_sha256": "b939b900d1eaeed00c2e52e766b21b76971949f4bdf35108f9324bfdda31be25"
+    },
+    {
+      "task": "rhythm-conductor",
+      "id": "gamecraft-rhythm-conductor",
+      "genre": "rhythm",
+      "instruction_sha256": "0824244f2c5f3d882862bee5214360da27855bba2df88b20ba96965a4dd5620e"
+    },
+    {
+      "task": "visualnovel-keepsake",
+      "id": "gamecraft-visualnovel-keepsake",
+      "genre": "visualnovel",
+      "instruction_sha256": "ef840486d720bca1985c71cbd594f6d0cdcfa748684fb42b9a2d7869407f918b"
+    },
+    {
+      "task": "cardgame-gwent-war",
+      "id": "gamecraft-cardgame-gwent-war",
+      "genre": "cardgame",
+      "instruction_sha256": "d01ba8ab7d8315f8db8c75b58154e23e5de84d079db7faece16f6f810c31d79a"
+    },
+    {
+      "task": "simulation-kitchen-rush",
+      "id": "gamecraft-simulation-kitchen-rush",
+      "genre": "simulation",
+      "instruction_sha256": "ee5a7c68abcd9b220f73c1b74c4faa0f573d1355eea0e2277b22780be7ff1f74"
+    },
+    {
+      "task": "puzzle-gravity-shift",
+      "id": "gamecraft-puzzle-gravity-shift",
+      "genre": "puzzle",
+      "instruction_sha256": "55ee43920e128c6c6694bccdf4b33e52e30f7dbcca4e8ed737ce36ea6b56a775"
+    }
+  ],
+  "splits_sha256": "8c321b786d0435788a9949f78ebf1ee00556ae80357f89dc0e12df2310a0978a"
+}

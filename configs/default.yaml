@@ -1,0 +1,141 @@
+mode: mock
+runtime:
+  godot: tools/godot/godot
+  bwrap: tools/sysroot/usr/bin/bwrap
+  timeout_s: 60
+  fps: 30
+  capture_every: 15
+  max_frames: 450
+  max_probes: 4
+  threads: 2
+loop:
+  rounds: 3
+  min_gain: 0.001
+  patience: 2
+  max_source_chars: 100000
+  # Compiler feedback before evaluation (0 = off).
+  build_repairs: 0
+  # Unobserved-after-diagnosis criteria become Designer targets instead of stopping.
+  unknown_targets: false
+  quality_rounds: false
+api:
+  base_url_env: PLAYCOMPASS_BASE_URL
+  key_env: PLAYCOMPASS_API_KEY
+  timeout_s: 300
+  retries: 2
+  # Format-retry budget per role (overrides retries). The initial rubric often needs several merges to fit the
+  role_retries:
+    rubric: 5
+  max_calls: 2000
+  max_concurrency: 20
+  max_output_tokens: 12000
+  token_parameter: max_completion_tokens
+  json_mode: true
+  max_images: 24
+  # Gateway outage mode: after http_retries, probe every outage_probe_s up to outage_wait_s (0 = fail as before).
+  outage_wait_s: 0
+  outage_probe_s: 300
+  min_interval_s: 1.05
+  extra_body:
+    reasoning_effort: medium
+  role_extra_body:
+    expert:
+      reasoning_effort: high
+    meta:
+      reasoning_effort: high
+    reference:
+      reasoning_effort: high
+    comparator:
+      reasoning_effort: high
+    judge:
+      reasoning_effort: high
+    reviewer:
+      reasoning_effort: high
+roles:
+  expert: PLAYCOMPASS_EXPERT_MODEL
+  designer: PLAYCOMPASS_DESIGN_MODEL
+  comparator: PLAYCOMPASS_COMPARATOR_MODEL
+  reference: PLAYCOMPASS_REFERENCE_MODEL
+  developer: PLAYCOMPASS_CODE_MODEL
+  playtester: PLAYCOMPASS_VISION_MODEL
+  reviewer: PLAYCOMPASS_VISION_MODEL
+  rubric: PLAYCOMPASS_RUBRIC_MODEL
+  meta: PLAYCOMPASS_META_MODEL
+  judge: PLAYCOMPASS_JUDGE_MODEL
+  # The showcase presenter falls back to PLAYCOMPASS_MODEL.
+  presenter: PLAYCOMPASS_SHOWCASE_MODEL
+  # QA checker of the Codex inner loop.
+  checker: PLAYCOMPASS_VISION_MODEL
+evaluation:
+  visual: true
+  # Showcase evidence : frames of the showcase / still-playing Codex demos (official replay) join every
+  # version's evidence as priority frames. Off in the mock configuration.
+  showcase:
+    enabled: false
+    frames_per_showcase: 4
+    frames_per_codex: 2
+    max_frames: 16
+  # Model-facing log compaction (ANSI/progress/banner removed, duplicates counted); stored logs unchanged.
+  compact_logs: false
+selection:
+  paired: true
+  # Majority of three blind reviews on conflicts; no majority -> unknown for that criterion.
+  conflict_tiebreak: false
+  # Reviewer citation repair: restore a missing 'probe:' prefix, drop unsupplied IDs, unsupported verdicts -> unknown.
+  citation_repair: false
+  # Non-inferiority: no verified regression/hard failure + blind two-order A/B preference promotes even when
+  # the rubric evidence cannot settle the target (default off: verified gain required).
+  non_inferiority: false
+  # limited relaxation: after the A/B, promote pairwise-evidence-insufficient / conflict rejections (and ties on
+  # expansion rounds) when no order prefers the incumbent on balance and no hard/CORE criterion regressed.
+  relaxed_acceptance: false
+  # last round whose rejections the relaxation may promote (null: every round).
+  relaxed_max_round: null
+  exploration: false
+  saturation: live
+
+diagnostics:
+  enabled: true
+  max_probes_per_round: 2
+  max_total_probes: 4
+environment_retry:
+  max_attempts: 2
+  max_extra_attempts: 4
+  max_extra_seconds: 600
+  backoff_s: 0.25
+
+# auto uses native policies for live runs; mock preserves legacy fixtures unless mode=native.
+player:
+  mode: auto
+  profiles: [core_flow, boundary, recovery]
+  seeds: [42, 43]
+  max_frames: 300
+  max_action_frames: 30
+  inherit_from: null
+  max_repairs: 2
+  max_repair_seconds: 1800
+
+# Disabled = fixed-rubric baseline. Enabled: stage-wise evolving rubric with probation, validation and rollback.
+rubric_evolution:
+  enabled: false
+  every_rounds: 2
+  max_operations: 3
+  max_adaptive_weight_share: 0.5
+  max_calibration_pairs: 3
+  max_validation_cases: 6
+  max_source_cases: 2
+  stability_repeats: 2
+  min_stability: 0.75
+  duplicate_similarity: 0.85
+  # Archive unknown/conflicting criteria and allow observability refinements (validated by settling, not failing).
+  verifiability: false
+
+# GameCraft-Bench asset library (data/assets). Disabled keeps procedural-art-only runs unchanged.
+assets:
+  enabled: false
+  max_packs: 6
+  max_listing_files: 400
+
+# Named game scenarios (GameCraft --scenario): Developer declares scenarios.json; probes may start there.
+scenarios:
+  enabled: false
