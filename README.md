@@ -12,7 +12,7 @@
 
 <p align="center"><sup>*</sup>Corresponding author</p>
 
-<p align="center"><a href="https://fuxiangzhai.github.io/PlayCompass/"><img src="https://img.shields.io/badge/Project-Page-2A6F97.svg" alt="Project Page"></a> <a href="https://fuxiangzhai.github.io/PlayCompass/static/PlayCompass.pdf"><img src="https://img.shields.io/badge/Paper-PDF-b31b1b.svg" alt="Paper PDF"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-green.svg" alt="License: Apache-2.0"></a></p>
+<p align="center"><a href="https://fuxiangzhai.github.io/PlayCompass/"><img src="https://img.shields.io/badge/Project-Page-2A6F97.svg" alt="Project Page"></a> <a href="https://arxiv.org/abs/2611.36378"><img src="https://img.shields.io/badge/arXiv-2611.36378-b31b1b.svg" alt="arXiv"></a> <a href="https://fuxiangzhai.github.io/PlayCompass/static/PlayCompass.pdf"><img src="https://img.shields.io/badge/Paper-PDF-b31b1b.svg" alt="Paper PDF"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-green.svg" alt="License: Apache-2.0"></a></p>
 
 <p align="center"><a href="#overview">Overview</a> · <a href="#results">Results</a> · <a href="#installation">Installation</a> · <a href="#reproduce-the-paper-results">Reproduce</a> · <a href="#citation">Citation</a></p>
 
@@ -131,10 +131,11 @@ bash scripts/gamecraft/run_native.sh batch results/gamecraft/native-jobs 1 $T
 If you use PlayCompass in your research, please cite:
 
 ```bibtex
-@misc{zhai2026playcompass,
-  title  = {PlayCompass: Recursive Self-Improvement for Game Generation with Visually Grounded Evolving Rubrics},
-  author = {Zhai, Fuxiang and Chen, Sixiang and Huang, Tengjun and Zhu, Lei},
-  year   = {2026}
+@article{zhai2026playcompass,
+  title   = {PlayCompass: Recursive Self-Improvement for Game Generation with Visually Grounded Evolving Rubrics},
+  author  = {Zhai, Fuxiang and Chen, Sixiang and Huang, Tengjun and Zhu, Lei},
+  journal = {arXiv preprint arXiv:2611.36378},
+  year    = {2026}
 }
 ```
 
