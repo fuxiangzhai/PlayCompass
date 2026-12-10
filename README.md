@@ -131,11 +131,14 @@ bash scripts/gamecraft/run_native.sh batch results/gamecraft/native-jobs 1 $T
 If you use PlayCompass in your research, please cite:
 
 ```bibtex
-@article{zhai2026playcompass,
-  title   = {PlayCompass: Recursive Self-Improvement for Game Generation with Visually Grounded Evolving Rubrics},
-  author  = {Zhai, Fuxiang and Chen, Sixiang and Huang, Tengjun and Zhu, Lei},
-  journal = {arXiv preprint arXiv:2611.36378},
-  year    = {2026}
+@misc{zhai2026playcompassrecursiveselfimprovementgame,
+      title={PlayCompass: Recursive Self-Improvement for Game Generation with Visually Grounded Evolving Rubrics}, 
+      author={Fuxiang Zhai and Sixiang Chen and Tengjun Huang and Lei Zhu},
+      year={2026},
+      eprint={2611.36378},
+      archivePrefix={arXiv},
+      primaryClass={cs.AI},
+      url={https://arxiv.org/abs/2611.36378}, 
 }
 ```
 
