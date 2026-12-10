@@ -1,0 +1,1 @@
+New background scores and event cues were composed through deterministic procedural synthesis in generate_audio.py. Existing audio, art and fonts retain the licenses included in licenses.

@@ -1,0 +1,3 @@
+Title: public-domain-portraits
+Source: https://opengameart.org/content/public-domain-portraits
+License: CC0

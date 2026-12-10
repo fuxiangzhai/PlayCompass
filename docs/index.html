@@ -5,165 +5,805 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PlayCompass: Recursive Self-Improvement for Game Generation with Visually Grounded Evolving Rubrics</title>
 <meta name="description" content="PlayCompass is a training-free framework that improves coding-agent games by evolving visually grounded rubrics from gameplay frames.">
+<link rel="canonical" href="https://fuxiangzhai.github.io/PlayCompass/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"%3E%3Ccircle cx="32" cy="32" r="29" fill="%2310143a" stroke="%239b8cff" stroke-width="4"/%3E%3Crect x="29.5" y="6" width="5" height="5" fill="%23f5c15a"/%3E%3Crect x="29.5" y="53" width="5" height="5" fill="%235b9bff"/%3E%3Crect x="6" y="29.5" width="5" height="5" fill="%239b8cff"/%3E%3Crect x="53" y="29.5" width="5" height="5" fill="%239b8cff"/%3E%3Cpath d="M32 12 L38.5 32 L25.5 32Z" fill="%23f5b84a"/%3E%3Cpath d="M32 52 L25.5 32 L38.5 32Z" fill="%236a72ee"/%3E%3Ccircle cx="32" cy="32" r="3.4" fill="%23fff"/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fuxiangzhai.github.io/PlayCompass/">
 <meta property="og:title" content="PlayCompass: Recursive Self-Improvement for Game Generation with Visually Grounded Evolving Rubrics">
 <meta property="og:description" content="A training-free framework that refines a game together with its target rubric, using gameplay frames to propose and verify improvement targets.">
 <meta property="og:image" content="https://fuxiangzhai.github.io/PlayCompass/static/images/teaser.webp">
-<meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="citation_title" content="PlayCompass: Recursive Self-Improvement for Game Generation with Visually Grounded Evolving Rubrics">
+<meta name="citation_author" content="Zhai, Fuxiang">
+<meta name="citation_author" content="Chen, Sixiang">
+<meta name="citation_author" content="Huang, Tengjun">
+<meta name="citation_author" content="Zhu, Lei">
+<meta name="citation_arxiv_id" content="2611.36378">
+<meta name="citation_pdf_url" content="https://arxiv.org/pdf/2611.36378">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap" rel="stylesheet">
 <style>
   :root {
-    --fg: #1d2330; --muted: #5b6475; --accent: #3679bd; --accent-dark: #285f96;
-    --bg: #ffffff; --soft: #f4f6f9; --line: #e1e5eb; --maxw: 980px;
+    --text: #1b2230;
+    --muted: #5a6475;
+    --blue: #2f6db5;
+    --violet: #7b6cd9;
+    --gold: #d6a03f;
+    --accent: #2f6db5;
+    --accent-soft: #eef3fb;
+    --grad: linear-gradient(100deg, #2f6db5 0%, #7b6cd9 55%, #d6a03f 100%);
+    --border: #dfe4ec;
+    --bg-alt: #f6f8fc;
+    --ok: #1a7f37;
+    --bad: #cf222e;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; color: var(--fg); background: var(--bg);
-    font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
-  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
-  header.hero { position: relative; overflow: hidden; text-align: center; padding: 132px 0 72px;
-    background:
-      radial-gradient(42% 60% at 18% 18%, rgba(54,121,189,.13), transparent 70%),
-      radial-gradient(38% 55% at 84% 12%, rgba(224,134,42,.12), transparent 70%),
-      radial-gradient(50% 60% at 50% 95%, rgba(58,156,150,.10), transparent 70%),
-      linear-gradient(#fbfcfe, #ffffff 85%); }
-  .hero .rose { position: absolute; left: 50%; top: 26px; width: 520px; max-width: 120vw; transform: translateX(-50%);
-    opacity: .07; pointer-events: none; }
-  .hero .wrap { position: relative; }
-  h1 { margin: 0 auto 30px; font-weight: 800; }
-  h1 .name { display: block; font-size: clamp(52px, 9vw, 96px); line-height: 1.02; letter-spacing: -0.04em;
-    background: linear-gradient(100deg, #2b66ad 0%, #3679bd 28%, #3A9C96 62%, #E0862A 100%);
-    -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .06em; }
-  h1 .rest { display: block; max-width: 820px; margin: 18px auto 0; font-size: clamp(21px, 2.7vw, 31px);
-    line-height: 1.32; font-weight: 650; letter-spacing: -0.015em; color: #1d2330; text-wrap: balance; }
-  .rule { width: 72px; height: 3px; margin: 0 auto 30px; border-radius: 3px;
-    background: linear-gradient(90deg, #3679bd, #3A9C96, #E0862A); }
-  .authors { font-size: 19px; margin: 0 0 12px; }
-  .authors { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 24px; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    color: var(--text);
+    line-height: 1.6;
+    background: #fff;
+  }
+  a { color: var(--blue); }
+  .container { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  .container.wide { max-width: 1180px; }
+  .container.xwide { max-width: 1240px; }
+
+  /* ---------- scroll progress ---------- */
+  #progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--grad); z-index: 50; }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; overflow: hidden; isolation: isolate;
+          background: linear-gradient(180deg, #f4f7ff 0%, #fbf9ff 70%, #fff 100%); }
+  .hero .aurora { position: absolute; inset: -20% -10% 0; z-index: -3; filter: blur(70px); opacity: .45; pointer-events: none; }
+  .hero .aurora span { position: absolute; border-radius: 50%; animation: drift 22s ease-in-out infinite alternate; }
+  .hero .aurora .a1 { width: 46vw; height: 46vw; left: -6vw; top: 0; background: #8fb4ec; }
+  .hero .aurora .a2 { width: 40vw; height: 40vw; right: -4vw; top: 4vw; background: #b9aef2; animation-delay: -7s; }
+  .hero .aurora .a3 { width: 34vw; height: 34vw; left: 34vw; top: 22vw; background: #f3d39a; animation-delay: -14s; }
+  @keyframes drift {
+    0%   { transform: translate(0, 0) scale(1); }
+    50%  { transform: translate(4vw, 3vw) scale(1.08); }
+    100% { transform: translate(-3vw, 5vw) scale(.95); }
+  }
+  .hero .grid { position: absolute; inset: 0; z-index: -2; pointer-events: none;
+    background-image: radial-gradient(rgba(47,109,181,.18) 1px, transparent 1.2px);
+    background-size: 22px 22px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
+            mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%); }
+  .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 160px; z-index: -1; pointer-events: none;
+    background: linear-gradient(180deg, rgba(255,255,255,0) 0%, #fff 100%); }
+  #latents { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+  header.container { text-align: center; padding-top: 110px; padding-bottom: 72px; }
+  .venue-tag { display: inline-block; margin: 0 0 22px; padding: 4px 14px; border-radius: 999px; font-size: .82rem; font-weight: 600;
+    letter-spacing: .04em; color: var(--blue); background: rgba(255,255,255,.7); border: 1px solid rgba(47,109,181,.25); backdrop-filter: blur(6px); }
+  h1 { font-size: clamp(2.3rem, 5.4vw, 4rem); line-height: 1.12; margin: 0 0 34px; font-weight: 400; letter-spacing: -.01em; }
+  h1 .name { font-weight: 800; }
+  h1 .name { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+    background-size: 200% 100%; animation: shine 8s ease-in-out infinite alternate; }
+  @keyframes shine { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+  .authors { font-size: 1.18rem; margin: 0 0 10px; display: flex; flex-wrap: wrap; justify-content: center; column-gap: 22px; row-gap: 2px; }
   .authors span { white-space: nowrap; }
-  .affil { color: var(--muted); margin: 6px 0 4px; line-height: 1.7; }
-  .email { color: var(--muted); font-size: 15px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-  .buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 36px; }
-  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 20px; border-radius: 999px;
-    background: var(--fg); color: #fff; text-decoration: none; font-weight: 600; font-size: 15px; }
-  .btn:hover { background: #3a4254; }
+  .authors a { color: inherit; text-decoration: none; background-image: linear-gradient(var(--blue), var(--blue));
+    background-size: 0 1.5px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size .25s, color .25s; }
+  .authors a:hover { color: var(--blue); background-size: 100% 1.5px; }
+  .affil { color: var(--muted); margin: 0 0 6px; line-height: 1.7; }
+  sup { font-size: .65em; }
+  .email { color: var(--muted); font-size: .92rem; margin: 0 0 36px; }
+  .email code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+  /* ---------- buttons ---------- */
+  .buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 22px; border-radius: 999px; border: 1px solid transparent;
+    color: #fff; text-decoration: none; font-weight: 600; font-size: .97rem;
+    transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+  }
+  .btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
   .btn svg { width: 18px; height: 18px; fill: currentColor; }
-  section { padding: 64px 0; }
-  section.soft { background: var(--soft); }
-  section.teaser { padding-top: 0; }
-  h2 { font-size: 28px; text-align: center; margin: 0 0 32px; }
-  h3 { font-size: 20px; margin: 26px 0 8px; }
+  .btn .hf { font-size: 1.15rem; line-height: 1; }
+  .btn-paper { background: linear-gradient(100deg, #2f6db5, #7b6cd9); box-shadow: 0 6px 18px -6px rgba(63,90,200,.55); }
+  .btn-paper:hover { box-shadow: 0 10px 24px -6px rgba(63,90,200,.65); }
+  .btn-code { background: #1b2230; box-shadow: 0 6px 18px -8px rgba(27,34,48,.6); }
+  .btn-code:hover { box-shadow: 0 10px 24px -8px rgba(27,34,48,.7); }
+  .btn-hf { background: linear-gradient(100deg, #f7c95a, #e9a23b); color: #2b2111; box-shadow: 0 6px 18px -8px rgba(214,150,40,.65); }
+  .btn-hf:hover { box-shadow: 0 10px 24px -8px rgba(214,150,40,.75); }
+  .btn-ghost { background: rgba(255,255,255,.75); color: var(--text); border-color: var(--border); backdrop-filter: blur(6px); }
+  .btn-ghost:hover { border-color: var(--violet); color: var(--violet); box-shadow: 0 8px 20px -10px rgba(123,108,217,.6); }
+
+  /* ---------- sections ---------- */
+  section { padding: 56px 0; }
+  section.method { padding: 80px 0; }
+  section.method figure { max-width: 800px; margin: 0 auto; }
+  section.method figcaption { margin-top: 22px; }
+  section { position: relative; scroll-margin-top: 40px; }
+  section.alt { background:
+      radial-gradient(600px 300px at 8% 0%, rgba(143,180,236,.18), transparent 70%),
+      radial-gradient(600px 300px at 95% 100%, rgba(185,174,242,.18), transparent 70%),
+      linear-gradient(180deg, #f5f7fd 0%, #f8f6fd 100%); }
+  h2 { font-size: 1.75rem; text-align: center; margin: 0 0 32px; letter-spacing: -.01em; }
+  h2::after { content: ""; display: block; width: 56px; height: 4px; margin: 12px auto 0; border-radius: 4px; background: var(--grad); }
   p { margin: 0 0 14px; }
-  .abstract p { text-align: justify; hyphens: auto; }
-  figure { margin: 0 0 8px; }
-  figure img, figure video { width: 100%; height: auto; display: block; border-radius: 8px; background: #fff; }
-  figure.framed img { border: 1px solid var(--line); padding: 24px; }
-  figcaption { color: var(--muted); font-size: 15px; margin-top: 16px; line-height: 1.6; }
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 8px 0 26px; }
-  .stat { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 16px 12px; text-align: center; }
-  .stat b { display: block; font-size: 30px; color: var(--accent-dark); line-height: 1.2; }
-  .stat span { font-size: 14px; color: var(--muted); line-height: 1.4; display: block; margin-top: 4px; }
-  .note { font-size: 14px; color: var(--muted); border-left: 3px solid var(--line); padding-left: 12px; }
-  ol.steps { padding-left: 22px; margin-top: 36px; } ol.steps li { margin-bottom: 8px; }
-  pre { background: #1f2430; color: #e6e9ef; padding: 16px 18px; border-radius: 8px; overflow-x: auto;
-    font-size: 14px; line-height: 1.5; }
-  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-  a { color: var(--accent); }
-  footer { text-align: center; color: var(--muted); font-size: 14px; padding: 30px 0 46px; }
-  @media (max-width: 720px) {
-    body { font-size: 16px; }
-    .stats { grid-template-columns: repeat(2, 1fr); }
-    .authors { gap: 4px 16px; }
-    header.hero { padding: 84px 0 48px; }
-    .hero .rose { width: 340px; top: 40px; opacity: .06; }
-    h1 .name { font-size: clamp(40px, 13vw, 56px); }
-    h1 .rest { margin-top: 12px; }
-    section { padding: 44px 0; }
-    figure.framed img { padding: 10px; }
+  .abstract { max-width: 860px; margin: 0 auto; text-align: justify; }
+  figure { margin: 0; }
+  figure img { width: 100%; height: auto; display: block; border-radius: 12px; }
+  .shadow-card img { box-shadow: 0 18px 44px -22px rgba(30,45,90,.35), 0 0 0 1px rgba(30,45,90,.06); }
+  figcaption { color: var(--muted); font-size: .93rem; margin-top: 12px; text-align: justify; }
+  .highlights { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 30px 0 6px; }
+  .hl { position: relative; overflow: hidden; background: #fff; border-radius: 14px; padding: 18px 10px; text-align: center;
+    border: 1px solid var(--border); transition: transform .25s ease, box-shadow .25s ease; }
+  .hl::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; border-radius: 14px 14px 0 0; background: var(--grad); }
+  .hl:hover { transform: translateY(-3px); box-shadow: 0 14px 30px -16px rgba(63,90,200,.45); }
+  .hl .num { font-size: 1.95rem; font-weight: 800; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hl .lab { font-size: .88rem; color: var(--muted); }
+  .table-wrap { overflow-x: auto; }
+  table { border-collapse: collapse; margin: 0 auto; font-size: .95rem; min-width: 560px; }
+  th, td { padding: 7px 14px; text-align: center; border-bottom: 1px solid var(--border); }
+  th { border-bottom: 2px solid var(--text); font-weight: 600; }
+  td:first-child, th:first-child { text-align: left; }
+  tr.ours td { background: #e9effb; font-weight: 700; }
+  tr.sep td { border-top: 2px solid var(--border); }
+  .note { color: var(--muted); font-size: .88rem; text-align: center; margin-top: 10px; }
+  pre {
+    background: #fbfcfe; border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px; overflow-x: auto; font-size: .86rem; position: relative;
+  }
+  .copy {
+    position: absolute; top: 8px; right: 8px; border: 1px solid var(--border); background: #fff;
+    border-radius: 6px; padding: 3px 10px; font-size: .8rem; cursor: pointer;
+  }
+  .copy:hover { border-color: var(--violet); color: var(--violet); }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 26px 0 40px; }
+
+  /* ---------- top nav ---------- */
+  #topnav { position: fixed; top: 10px; left: 50%; z-index: 40; display: flex; align-items: center; gap: 18px;
+    padding: 8px 10px 8px 18px; border-radius: 999px; background: rgba(255,255,255,.72); backdrop-filter: blur(14px) saturate(1.4);
+    border: 1px solid rgba(30,45,90,.08); box-shadow: 0 10px 30px -16px rgba(30,45,90,.35);
+    transform: translate(-50%, -140%); opacity: 0; transition: transform .35s ease, opacity .35s ease; }
+  #topnav.show { transform: translate(-50%, 0); opacity: 1; }
+  #topnav .brand { display: inline-flex; align-items: center; gap: 7px; font-weight: 800; text-decoration: none; }
+  #topnav .brand span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  #topnav .blogo { width: 22px; height: 22px; display: block; }
+  #topnav .links { display: flex; gap: 16px; }
+  #topnav .links a { color: var(--muted); text-decoration: none; font-size: .9rem; font-weight: 500; transition: color .2s; }
+  #topnav .links a:hover, #topnav .links a.active { color: var(--blue); }
+  #topnav .nav-paper { font-size: .85rem; font-weight: 600; color: #fff; text-decoration: none; padding: 5px 14px; border-radius: 999px; background: linear-gradient(100deg, #2f6db5, #7b6cd9); }
+
+  /* ---------- shared card look ---------- */
+  .card { background: #fff; border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 18px 44px -28px rgba(30,45,90,.35); }
+  .lead { text-align: center; color: var(--muted); max-width: 760px; margin: -8px auto 26px; }
+  .lead.oneline { max-width: none; }
+  @media (min-width: 1080px) { .lead.oneline { white-space: nowrap; } }
+  .lead.small { font-size: .9rem; margin: 0 auto 14px; }
+  .card.table-wrap { padding: 10px 6px; }
+  table.sota { width: 100%; }
+  table.sota td, details.more td { font-variant-numeric: tabular-nums; }
+  .sig { position: absolute; color: var(--muted); }
+  table.sota td:nth-child(2) { color: var(--muted); font-size: .88rem; white-space: nowrap; }
+  table.sota tr.grp td { text-align: left; font-size: .74rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--violet); background: #f7f6fd; border-bottom: 1px solid var(--border); padding-top: 6px; padding-bottom: 6px; }
+  tr.ours td { background: linear-gradient(90deg, rgba(47,109,181,.10), rgba(123,108,217,.10)); }
+  td u { text-decoration-thickness: 2px; text-underline-offset: 3px; text-decoration-color: var(--violet); }
+  details.more { margin-top: 26px; padding: 4px 18px 10px; }
+  details.more summary { cursor: pointer; font-weight: 600; padding: 12px 0; color: var(--text); list-style: none; }
+  details.more summary::-webkit-details-marker { display: none; }
+  details.more summary::before { content: "+"; display: inline-block; width: 22px; height: 22px; margin-right: 10px; border-radius: 50%;
+    text-align: center; line-height: 22px; color: #fff; background: var(--grad); transition: transform .25s; }
+  details.more[open] summary::before { transform: rotate(45deg); }
+
+  /* ---------- comparison cards ---------- */
+  .cases { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .case { display: flex; flex-direction: column; overflow: hidden; background: #fff; border: 1px solid var(--border); border-radius: 14px;
+    box-shadow: 0 22px 50px -30px rgba(30,45,90,.4); transition: transform .3s ease, box-shadow .3s ease; }
+  .case:hover { transform: translateY(-4px); box-shadow: 0 30px 60px -30px rgba(63,90,200,.5); }
+  .cmp { position: relative; aspect-ratio: 1 / 1; user-select: none; touch-action: pan-y; background: #eef1f7; }
+  .cmp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cmp img.top { clip-path: inset(0 0 0 var(--pos)); }
+  .cmp .handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 3px; margin-left: -1.5px; background: #fff;
+    box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 0 14px rgba(0,0,0,.25); pointer-events: none; }
+  .cmp .handle::after { content: "\2194"; position: absolute; top: 50%; left: 50%; width: 30px; height: 30px; transform: translate(-50%, -50%);
+    border-radius: 50%; background: var(--grad); color: #fff; font-size: 15px; font-weight: 700; line-height: 30px; text-align: center;
+    box-shadow: 0 6px 18px -4px rgba(63,90,200,.6); }
+  .cmp input[type=range] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+  .cmp .tag { position: absolute; top: 8px; padding: 2px 8px; border-radius: 999px; font-size: .66rem; font-weight: 700; letter-spacing: .04em;
+    color: #fff; background: rgba(20,26,40,.6); backdrop-filter: blur(6px); pointer-events: none; }
+  .cmp .tag.l { left: 8px; } .cmp .tag.r { right: 8px; background: linear-gradient(100deg, rgba(47,109,181,.9), rgba(123,108,217,.9)); }
+  .case-body { flex: 1; display: flex; flex-direction: column; padding: 12px 14px 14px; }
+  .case-body h3 { margin: 0 0 5px; font-size: .95rem; }
+  .prompt-text { font-size: .8rem; color: var(--muted); line-height: 1.5; margin: 0;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  .prompt-text.open { -webkit-line-clamp: unset; }
+  .more-btn { align-self: flex-start; border: 0; background: none; padding: 2px 0 0; font: inherit; font-size: .76rem; font-weight: 600; color: var(--blue); cursor: pointer; }
+  .more-btn:hover { text-decoration: underline; }
+  .prompt-text mark { color: var(--text); background: linear-gradient(transparent 55%, rgba(214,160,63,.38) 55%); padding: 0 1px; }
+  .scores { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin: auto 0 0; padding-top: 10px; font-size: .7rem; }
+  .scores span { color: var(--muted); margin-right: 2px; }
+  .scores b { padding: 1px 7px; border-radius: 999px; font-weight: 600; }
+  .s-b, .s-s { background: #f0f2f6; color: var(--muted); }
+  .s-f { background: linear-gradient(100deg, #2f6db5, #7b6cd9); color: #fff; }
+
+  /* ---------- footer ---------- */
+  footer { border-top: 1px solid transparent; border-image: var(--grad) 1; }
+
+  /* ---------- reveal on scroll (only when JS is on) ---------- */
+  .js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+  .js .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 1000px) { .cases { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 760px) {
+    h1 { margin-bottom: 26px; }
+    header.container { padding-top: 68px; padding-bottom: 44px; }
+    section { padding: 40px 0; }
+    section.method { padding: 48px 0; }
+    .highlights { grid-template-columns: repeat(2, 1fr); }
+    .cases { grid-template-columns: 1fr; gap: 18px; }
+    #topnav .links { display: none; }
+    table.sota td:nth-child(2), table.sota th:nth-child(2) { display: none; }
+    figcaption, .abstract { text-align: left; }
+    .hero .aurora { filter: blur(50px); }
+    .buttons { gap: 8px; }
+    .btn { padding: 8px 14px; font-size: .88rem; gap: 6px; }
+    .btn svg { width: 16px; height: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+    .js .reveal { opacity: 1; transform: none; }
+  }
+
+  /* ---------- PlayCompass additions (same visual language) ---------- */
+  h1 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); text-wrap: balance; }
+  @media (max-width: 1100px) { h1 .br { display: none; } }
+  .btn-play { background: linear-gradient(100deg, #f7c95a, #e9a23b); color: #2b2111; box-shadow: 0 6px 18px -8px rgba(214,150,40,.65); border: 0; cursor: pointer; font-family: inherit; }
+  .btn-play:hover { box-shadow: 0 10px 24px -8px rgba(214,150,40,.75); }
+  .cmp.wide { aspect-ratio: 640 / 382; }
+  .cmp { overflow: hidden; }
+  .cmp .hint { position: absolute; top: calc(50% + 24px); left: var(--pos); transform: translateX(-50%); display: flex; gap: 6px;
+    pointer-events: none; transition: opacity .35s ease; white-space: nowrap; }
+  .cmp .hint span { padding: 3px 9px; border-radius: 999px; font-size: .68rem; font-weight: 700; letter-spacing: .02em; color: #fff;
+    box-shadow: 0 4px 12px -4px rgba(0,0,0,.45); }
+  .cmp .hint .hl { background: linear-gradient(100deg, rgba(47,109,181,.95), rgba(123,108,217,.95)); }
+  .cmp .hint .hr { background: rgba(20,26,40,.72); }
+  .cmp.edge .hint, .cmp.used .hint { opacity: 0; }
+  .scores b.s-f { white-space: nowrap; }
+  table.sota th small { display: block; font-weight: 400; color: var(--muted); font-size: .74rem; }
+
+  /* ================= game-style hero ================= */
+  .hero { color: #e9ecf6;
+    background:
+      radial-gradient(900px 520px at 50% -6%, rgba(123,108,217,.42), transparent 65%),
+      radial-gradient(700px 420px at 8% 30%, rgba(47,109,181,.38), transparent 70%),
+      radial-gradient(640px 400px at 94% 36%, rgba(233,162,59,.20), transparent 70%),
+      linear-gradient(180deg, #060a1d 0%, #0d1130 52%, #191a4a 100%); }
+  .hero .aurora { opacity: .22; filter: blur(90px); }
+  .hero .aurora .a1 { background: #3d6fe0; } .hero .aurora .a2 { background: #7b5cf0; } .hero .aurora .a3 { background: #e9962f; top: 6vw; }
+  .hero::after { display: none; }
+  .hero .rose { position: absolute; left: 50%; top: 46%; width: min(900px, 120vw); height: auto; transform: translate(-50%, -50%); z-index: -2;
+    color: #9b8cff; opacity: .13; pointer-events: none; animation: rose 160s linear infinite; }
+  @keyframes rose { to { transform: translate(-50%, -50%) rotate(360deg); } }
+  .hero .floor { position: absolute; left: -60%; right: -60%; bottom: 0; height: 230px; z-index: -2; pointer-events: none;
+    background-image: linear-gradient(rgba(170,155,255,.85) 2px, transparent 2px), linear-gradient(90deg, rgba(150,135,255,.7) 2px, transparent 2px);
+    background-size: 64px 64px; transform: perspective(360px) rotateX(66deg); transform-origin: 50% 100%;
+    animation: floor 2.2s linear infinite;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.35) 30%, #000 100%); mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.35) 30%, #000 100%); }
+  @keyframes floor { to { background-position: 0 64px, 0 0; } }
+  .hero .horizon { position: absolute; left: 0; right: 0; bottom: 228px; height: 2px; z-index: -2; pointer-events: none;
+    background: linear-gradient(90deg, transparent, #7d6cf0 20%, #f5c15a 50%, #7d6cf0 80%, transparent); box-shadow: 0 0 28px 6px rgba(155,140,255,.35); opacity: .85; }
+  .hero { border-bottom: 2px solid transparent; border-image: var(--grad) 1; }
+  header.container { padding-top: 48px; padding-bottom: 250px; }
+  @keyframes swing { 0%,100% { transform: rotate(-14deg); } 30% { transform: rotate(18deg); } 55% { transform: rotate(-6deg); } 75% { transform: rotate(9deg); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  .hero h1 { color: #fff; }
+  .hero h1 .name { background: linear-gradient(100deg, #6fa8ff 0%, #a898ff 45%, #ffcf6b 100%); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text;
+    filter: drop-shadow(0 0 18px rgba(155,140,255,.45)); }
+  .hero .authors { color: #eef1fb; }
+  .hero .authors a { background-image: linear-gradient(#ffcf6b, #ffcf6b); }
+  .hero .authors a:hover { color: #ffcf6b; }
+  .hero .affil { color: #b6bfd8; }
+  .hero .email { color: #8f9ab8; }
+  .hero .btn-code { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.24); backdrop-filter: blur(6px); }
+  .hero .btn-ghost { background: rgba(255,255,255,.06); color: #eef1fb; border-color: rgba(255,255,255,.24); }
+  .hero .btn-ghost:hover { color: #cfc6ff; border-color: #9b8cff; }
+  .hero .btn-play { box-shadow: 0 0 0 0 rgba(245,193,90,.6), 0 8px 22px -8px rgba(233,150,47,.8); animation: pulse 2.6s ease-out infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(245,193,90,.55), 0 8px 22px -8px rgba(233,150,47,.8); } 70%,100% { box-shadow: 0 0 0 14px rgba(245,193,90,0), 0 8px 22px -8px rgba(233,150,47,.8); } }
+
+  /* ================= hero title ================= */
+  .hero h1 { margin: 0 0 30px; }
+  .brandline { position: relative; z-index: 0; display: flex; align-items: center; justify-content: center; min-height: clamp(135px, 15vw, 196px); margin-bottom: 16px; }
+  .bglogo { position: absolute; left: 50%; top: 50%; width: clamp(135px, 15vw, 196px); height: auto; transform: translate(-50%, -50%); z-index: -1; opacity: .38;
+    filter: drop-shadow(0 0 30px rgba(155,140,255,.45)); }
+  .bglogo .needle { transform-origin: 32px 32px; animation: swing 7s ease-in-out infinite; }
+  .bglogo .spin { transform-origin: 32px 32px; animation: spin 30s linear infinite; }
+  .hero h1 .name { position: relative; display: inline-block; background: none; animation: none; filter: none; padding: 0 .08em;
+    font-family: "Lilita One", "Arial Black", system-ui, sans-serif; font-weight: 400; font-size: clamp(2.5rem, 10vw, 5.9rem); line-height: 1.05; white-space: nowrap; letter-spacing: .015em; }
+  .hero h1 .name::before { content: attr(data-text); position: absolute; left: 0; top: 0; padding: 0 .08em; z-index: -1; color: #241a66;
+    -webkit-text-stroke: .14em #120c3c; paint-order: stroke fill;
+    text-shadow: 0 .02em 0 #2f238a, 0 .04em 0 #2a1f7c, 0 .06em 0 #251b6e, 0 .08em 0 #201760, 0 .1em 0 #1b1352, 0 .16em .14em rgba(0,0,0,.55), 0 0 .5em rgba(155,140,255,.55); }
+  .hero h1 .p1, .hero h1 .p2 { -webkit-background-clip: text; background-clip: text; color: transparent; background-size: 100% 100%; }
+  .hero h1 .p1 { background-image: linear-gradient(180deg, #ffffff 0%, #bfe0ff 40%, #6fa8ff 72%, #4a78f0 100%); }
+  .hero h1 .p2 { background-image: linear-gradient(180deg, #fffaf0 0%, #ffe39a 38%, #f5b94a 68%, #e9862f 100%); }
+  .hero h1 .rest { display: block; max-width: 1000px; margin: 0 auto; color: #fff; font-size: clamp(1.3rem, 2.6vw, 2.1rem); font-weight: 600; line-height: 1.3; letter-spacing: -.005em; text-wrap: balance; }
+  @keyframes swing { 0%,100% { transform: rotate(-14deg); } 30% { transform: rotate(18deg); } 55% { transform: rotate(-6deg); } 75% { transform: rotate(9deg); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  #topnav .brand span { font-family: "Lilita One", "Arial Black", system-ui, sans-serif; font-weight: 400; font-size: 1.08rem; letter-spacing: .02em; }
+
+  /* ================= arcade: play the games ================= */
+  .arcade-sec { color: #e9ecf6;
+    background:
+      radial-gradient(800px 380px at 50% 0%, rgba(123,108,217,.30), transparent 70%),
+      radial-gradient(rgba(155,140,255,.16) 1px, transparent 1.2px) 0 0 / 22px 22px,
+      linear-gradient(180deg, #0a0e26 0%, #12163e 100%); }
+  .arcade-sec h2 { color: #fff; }
+  .arcade-sec .lead { color: #b6bfd8; }
+  .arcade-sec .lead b { color: #fff; }
+  .arcade { margin: 0 auto; --cycle: 5500ms; }
+  .feature { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: 22px; align-items: stretch; }
+  .stage-wrap { padding: 3px; border-radius: 20px; background: linear-gradient(120deg, #5b9bff, #9b8cff 50%, #f5c15a);
+    box-shadow: 0 30px 80px -30px rgba(123,108,217,.75), 0 0 0 1px rgba(255,255,255,.06); }
+  .stage { position: relative; aspect-ratio: 16 / 9; border-radius: 17px; overflow: hidden; background: #05070f; }
+  .stage .shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); cursor: pointer;
+    transition: opacity .4s ease, transform 7s ease-out; }
+  .stage .shot.on { opacity: 1; transform: scale(1); }
+  .stage iframe[hidden] { display: none; }
+  .stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #000; z-index: 3; }
+  .stage .scan { position: absolute; inset: 0; pointer-events: none; z-index: 1;
+    background: repeating-linear-gradient(180deg, rgba(0,0,0,.18) 0 1px, transparent 1px 3px); mix-blend-mode: multiply; opacity: .45; }
+  .bigplay { position: absolute; left: 50%; top: 50%; z-index: 2; width: 84px; height: 84px; transform: translate(-50%, -50%); border: 0; border-radius: 50%; cursor: pointer;
+    background: linear-gradient(135deg, #ffd978, #e9962f); color: #2b2111; font-size: 28px; padding-left: 6px; opacity: .92;
+    box-shadow: 0 0 0 0 rgba(245,193,90,.55), 0 14px 30px -8px rgba(0,0,0,.7); animation: pulse 2.4s ease-out infinite; transition: transform .2s ease, opacity .2s ease; }
+  .stage:hover .bigplay { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+  .stage.playing .bigplay, .stage.playing .scan { display: none; }
+  .panel { position: relative; display: flex; flex-direction: column; padding: 24px 24px 22px; border-radius: 20px; overflow: hidden;
+    background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03)); border: 1px solid rgba(255,255,255,.12); backdrop-filter: blur(8px);
+    transition: opacity .22s ease, transform .22s ease; }
+  .panel.swap { opacity: 0; transform: translateY(10px); }
+  .tagrow { display: flex; gap: 8px; align-items: center; font: 700 .72rem ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .12em; text-transform: uppercase; }
+  .tagrow .lvl { color: #ffcf6b; background: rgba(6,9,24,.72); padding: 5px 10px; border-radius: 8px; border: 1px solid rgba(245,193,90,.35); }
+  .tagrow .chip { color: #fff; background: linear-gradient(100deg, rgba(47,109,181,.92), rgba(123,108,217,.92)); padding: 5px 11px; border-radius: 999px; }
+  .panel h3 { margin: 14px 0 8px; font-family: "Lilita One", "Arial Black", system-ui, sans-serif; font-weight: 400; font-size: clamp(1.8rem, 2.6vw, 2.4rem); line-height: 1.05; color: #fff; letter-spacing: .01em;
+    text-shadow: 0 3px 0 #1b1352, 0 0 22px rgba(155,140,255,.45); }
+  .panel .desc { color: #cfd5e8; font-size: .97rem; margin: 0 0 16px; }
+  .ctl-h { font: 700 .68rem ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .16em; text-transform: uppercase; color: #7f8bb0; margin-bottom: 8px; }
+  .ctl { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 7px; }
+  .ctl li { display: flex; align-items: center; gap: 10px; font-size: .88rem; color: #dfe4f3; }
+  .ctl kbd { min-width: 36px; text-align: center; font: 700 .72rem ui-monospace, SFMono-Regular, Menlo, monospace; color: #fff; padding: 4px 8px; border-radius: 7px;
+    background: linear-gradient(180deg, #2c3478, #1b2052); border: 1px solid rgba(155,140,255,.45); box-shadow: 0 2px 0 #0b0e2a; white-space: nowrap; }
+  .panel .acts { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; }
+  .panel .acts .btn { padding: 9px 18px; font-size: .92rem; cursor: pointer; }
+  .panel.playing .acts { display: none; }
+  .btn-glass { background: rgba(255,255,255,.08); color: #eef1fb; border-color: rgba(255,255,255,.26); backdrop-filter: blur(6px); }
+  .btn-glass:hover { border-color: #9b8cff; color: #cfc6ff; }
+  .nowp { display: flex; flex-direction: column; gap: 10px; margin-top: auto; }
+  .nowp[hidden] { display: none; }
+  .nowl { font-size: .9rem; color: #fff; font-weight: 600; }
+  .nowp .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #3ddc84; margin-right: 8px; box-shadow: 0 0 10px #3ddc84; animation: blink 1.2s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: .25; } }
+  .pbtns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .nowp .x { border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.06); color: #fff; border-radius: 999px; padding: 6px 14px; cursor: pointer; font: inherit; font-size: .84rem; }
+  .nowp .x:hover { border-color: #9b8cff; }
+  .note2 { font-size: .78rem; color: #8f9ab8; margin: 14px 0 0; }
+  .note2 b { color: #dfe4f3; }
+  .cyc { display: none; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255,255,255,.06); }
+  .cyc span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #f5c15a, #ffdf8f); }
+  .cyc span.run { animation: fill var(--cycle) linear forwards; }
+  @keyframes fill { from { width: 0; } to { width: 100%; } }
+  .roster { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 22px; }
+  .cart { position: relative; display: flex; flex-direction: column; padding: 0; text-align: left; cursor: pointer; font: inherit; color: #dfe4f3;
+    background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); border-radius: 14px; overflow: hidden;
+    transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease, border-color .25s ease, background .25s ease, opacity .2s ease; }
+  .cart .cimg { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #05070f; }
+  .cart img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(.8) brightness(.78); transition: filter .25s ease, transform .4s ease; }
+  .cart .cimg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.35) 48%, transparent 66%);
+    transform: translateX(-120%); transition: transform .6s ease; }
+  .cart .cmeta { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; align-items: baseline; padding: 9px 11px 11px; }
+  .cart .cmeta i { grid-row: span 2; font: 700 .78rem ui-monospace, Menlo, monospace; color: #7f8bb0; font-style: normal; }
+  .cart .cmeta b { font-size: .92rem; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cart .cmeta em { font-style: normal; font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; color: #9b8cff; }
+  .cart:hover, .cart:focus-visible { transform: translateY(-6px) scale(1.04); border-color: rgba(245,193,90,.85); outline: none;
+    box-shadow: 0 18px 36px -14px rgba(123,108,217,.9), 0 0 0 1px rgba(245,193,90,.6), 0 0 24px -6px rgba(245,193,90,.55); background: rgba(155,140,255,.1); }
+  .cart:hover img, .cart:focus-visible img { filter: none; transform: scale(1.07); }
+  .cart:hover .cimg::after { transform: translateX(120%); }
+  .cart:hover .cmeta i { color: #ffcf6b; }
+  .cart.leaving .cimg img { opacity: 0; }
+  .cart.pop { animation: pop .42s cubic-bezier(.2,.8,.2,1); }
+  @keyframes pop { from { transform: scale(.88); opacity: .4; } to { transform: none; opacity: 1; } }
+  .roster.locked .cart:not(:hover) { opacity: .55; }
+  .flyer { position: fixed; z-index: 70; object-fit: cover; border-radius: 14px; pointer-events: none;
+    box-shadow: 0 30px 60px -20px rgba(0,0,0,.7), 0 0 0 2px rgba(245,193,90,.7);
+    transition: left .4s cubic-bezier(.2,.8,.2,1), top .4s cubic-bezier(.2,.8,.2,1), width .4s cubic-bezier(.2,.8,.2,1), height .4s cubic-bezier(.2,.8,.2,1), opacity .4s ease; }
+  .flyer.down { box-shadow: 0 20px 40px -20px rgba(0,0,0,.6); opacity: .95; }
+  @media (max-width: 1000px) {
+    .feature { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 760px) {
+    header.container { padding-top: 46px; padding-bottom: 190px; }
+    .hero .floor { height: 170px; } .hero .horizon { bottom: 168px; }
+    .roster { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding: 6px 2px 10px; }
+    .cart { flex: 0 0 44%; scroll-snap-align: start; }
+    .panel { padding: 18px; }
+    .bigplay { width: 64px; height: 64px; font-size: 22px; }
   }
 </style>
+<script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
-
-<header class="hero">
-<svg class="rose" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="#1d2330" stroke-width="0.8">
-  <circle cx="100" cy="100" r="96"/><circle cx="100" cy="100" r="78"/><circle cx="100" cy="100" r="40"/>
-  <g stroke-width="0.5"><line x1="100" y1="100" x2="196.0" y2="100.0"/><line x1="100" y1="100" x2="192.7" y2="124.8"/><line x1="100" y1="100" x2="183.1" y2="148.0"/><line x1="100" y1="100" x2="167.9" y2="167.9"/><line x1="100" y1="100" x2="148.0" y2="183.1"/><line x1="100" y1="100" x2="124.8" y2="192.7"/><line x1="100" y1="100" x2="100.0" y2="196.0"/><line x1="100" y1="100" x2="75.2" y2="192.7"/><line x1="100" y1="100" x2="52.0" y2="183.1"/><line x1="100" y1="100" x2="32.1" y2="167.9"/><line x1="100" y1="100" x2="16.9" y2="148.0"/><line x1="100" y1="100" x2="7.3" y2="124.8"/><line x1="100" y1="100" x2="4.0" y2="100.0"/><line x1="100" y1="100" x2="7.3" y2="75.2"/><line x1="100" y1="100" x2="16.9" y2="52.0"/><line x1="100" y1="100" x2="32.1" y2="32.1"/><line x1="100" y1="100" x2="52.0" y2="16.9"/><line x1="100" y1="100" x2="75.2" y2="7.3"/><line x1="100" y1="100" x2="100.0" y2="4.0"/><line x1="100" y1="100" x2="124.8" y2="7.3"/><line x1="100" y1="100" x2="148.0" y2="16.9"/><line x1="100" y1="100" x2="167.9" y2="32.1"/><line x1="100" y1="100" x2="183.1" y2="52.0"/><line x1="100" y1="100" x2="192.7" y2="75.2"/></g>
-  <path d="M100 6 L112 100 L100 194 L88 100 Z M6 100 L100 88 L194 100 L100 112 Z" fill="#1d2330" fill-opacity="0.35"/>
-  <path d="M100 34 L106 100 L100 166 L94 100 Z M34 100 L100 94 L166 100 L100 106 Z" transform="rotate(45 100 100)" fill="#1d2330" fill-opacity="0.2"/>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="pcRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b9bff"/><stop offset=".55" stop-color="#9b8cff"/><stop offset="1" stop-color="#f5c15a"/></linearGradient>
+    <linearGradient id="pcN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd978"/><stop offset="1" stop-color="#e9962f"/></linearGradient>
+    <linearGradient id="pcS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d6cf0"/><stop offset="1" stop-color="#3d7be0"/></linearGradient>
+  </defs>
+  <symbol id="pc-logo" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="29" fill="#10143a" stroke="url(#pcRing)" stroke-width="3.2"/>
+    <circle cx="32" cy="32" r="22.5" fill="none" stroke="#9b8cff" stroke-opacity=".45" stroke-width="1.2" stroke-dasharray="1.6 3.3"/>
+    <rect x="29.5" y="6" width="5" height="5" fill="#f5c15a"/><rect x="29.5" y="53" width="5" height="5" fill="#5b9bff"/>
+    <rect x="6" y="29.5" width="5" height="5" fill="#9b8cff"/><rect x="53" y="29.5" width="5" height="5" fill="#9b8cff"/>
+    <g class="needle"><path d="M32 12 L38.5 32 L25.5 32Z" fill="url(#pcN)"/><path d="M32 52 L25.5 32 L38.5 32Z" fill="url(#pcS)"/></g>
+    <circle cx="32" cy="32" r="3.4" fill="#fff"/>
+  </symbol>
 </svg>
-<div class="wrap">
-  <h1><span class="name">PlayCompass:</span><span class="rest">Recursive <span style="white-space:nowrap">Self-Improvement</span> for Game Generation with Visually Grounded Evolving Rubrics</span></h1>
-  <div class="rule" aria-hidden="true"></div>
-  <p class="authors"><span>Fuxiang Zhai<sup>1</sup></span><span>Sixiang Chen<sup>1</sup></span><span>Tengjun Huang<sup>1</sup></span><span>Lei Zhu<sup>1,2,*</sup></span></p>
+
+<div id="progress" aria-hidden="true"></div>
+<nav id="topnav" aria-label="Sections">
+  <a class="brand" href="#top"><svg class="blogo" aria-hidden="true"><use href="#pc-logo"/></svg><span>PlayCompass</span></a>
+  <div class="links"><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#play">Play</a><a href="#results">Results</a><a href="#examples">Examples</a><a href="#bibtex">BibTeX</a></div>
+  <a class="nav-paper" href="https://arxiv.org/abs/2611.36378">Paper</a>
+</nav>
+<div class="hero" id="top">
+  <div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
+  <svg class="rose" viewBox="-320 -320 640 640" aria-hidden="true">
+    <circle r="300" fill="none" stroke="currentColor" stroke-width="16" stroke-dasharray="1.6 14.11" opacity=".55"/>
+    <circle r="300" fill="none" stroke="currentColor" stroke-width="30" stroke-dasharray="3 75.54" opacity=".8"/>
+    <circle r="268" fill="none" stroke="currentColor" stroke-width="1.2"/>
+    <circle r="190" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 8"/>
+    <path d="M0-250L22-22L250 0L22 22L0 250L-22 22L-250 0L-22-22Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    <path d="M0-150L12-12L150 0L12 12L0 150L-12 12L-150 0L-12-12Z" fill="none" stroke="currentColor" stroke-width="1" transform="rotate(45)"/>
+  </svg>
+  <div class="floor" aria-hidden="true"></div>
+  <div class="horizon" aria-hidden="true"></div>
+  <canvas id="latents" aria-hidden="true"></canvas>
+<header class="container">
+  <h1>
+    <span class="brandline">
+      <svg class="bglogo" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="29" fill="#10143a" fill-opacity=".72" stroke="url(#pcRing)" stroke-width="1.6"/>
+        <circle cx="32" cy="32" r="26.5" fill="none" stroke="#9b8cff" stroke-opacity=".5" stroke-width="2.4" stroke-dasharray=".35 2.42"/>
+        <circle class="spin" cx="32" cy="32" r="21" fill="none" stroke="#9b8cff" stroke-opacity=".45" stroke-width=".7" stroke-dasharray="1.4 2.6"/>
+        <rect x="30.2" y="3.6" width="3.6" height="3.6" fill="#f5c15a"/><rect x="30.2" y="56.8" width="3.6" height="3.6" fill="#5b9bff"/>
+        <rect x="3.6" y="30.2" width="3.6" height="3.6" fill="#9b8cff"/><rect x="56.8" y="30.2" width="3.6" height="3.6" fill="#9b8cff"/>
+        <g class="needle"><path d="M32 9 L36.6 32 L27.4 32Z" fill="url(#pcN)"/><path d="M32 55 L27.4 32 L36.6 32Z" fill="url(#pcS)"/></g>
+        <circle cx="32" cy="32" r="2.4" fill="#fff"/>
+      </svg>
+      <span class="name" data-text="PlayCompass"><span class="p1">Play</span><span class="p2">Compass</span></span>
+    </span>
+    <span class="rest">Recursive Self-Improvement for Game Generation <br class="br">with Visually Grounded Evolving Rubrics</span>
+  </h1>
+  <p class="authors">
+    <span><a href="https://fuxiangzhai.github.io/">Fuxiang Zhai</a><sup>1</sup></span><span><a href="https://ephemeral182.github.io/">Sixiang Chen</a><sup>1</sup></span><span>Tengjun Huang<sup>1</sup></span><span><a href="https://sites.google.com/site/indexlzhu/home?authuser=0">Lei Zhu</a><sup>1,2,*</sup></span>
+  </p>
   <p class="affil"><sup>1</sup>The Hong Kong University of Science and Technology (Guangzhou)<br><sup>2</sup>The Hong Kong University of Science and Technology<br><sup>*</sup>Corresponding author</p>
-  <p class="email">fzhai598@connect.hkust-gz.edu.cn</p>
+  <p class="email"><code>fzhai598@connect.hkust-gz.edu.cn</code></p>
   <div class="buttons">
-    <a class="btn" href="https://arxiv.org/abs/2611.36378">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v2H4zm0 4h10v2H4zm0 4h16v2H4zm0 4h10v2H4z"/></svg>arXiv</a>
-    <a class="btn" href="https://github.com/fuxiangzhai/PlayCompass">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>Code</a>
+    <a class="btn btn-paper" id="paper-btn" href="https://arxiv.org/abs/2611.36378">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm0 2.5L17.5 8H14zM8 13h8v1.6H8zm0 3.2h8v1.6H8zm0-6.4h4v1.6H8z"/></svg>
+      Paper
+    </a>
+    <a class="btn btn-code" href="https://github.com/fuxiangzhai/PlayCompass">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+      Code
+    </a>
+    <a class="btn btn-play" href="#play">
+      <span class="hf" aria-hidden="true">&#127918;</span>
+      Play the Games
+    </a>
+    <a class="btn btn-ghost" href="#bibtex">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm1 9v2h10v-2zm0 4v2h7v-2z"/></svg>
+      BibTeX
+    </a>
   </div>
-</div>
 </header>
-
-<section class="teaser">
-  <div class="wrap">
-    <figure>
-      <img src="static/images/teaser.webp" alt="PlayCompass overview: evolving rubrics, game evolution over three rounds, and quantitative results" width="2400" height="985">
-      <figcaption><b>PlayCompass improves games by evolving visually grounded rubrics.</b>
-        (a) Rubrics evolve from replay frames and theme-library guidance to steer game revision.
-        (b) Two Native games improve in just three PlayCompass rounds. The rightmost versions add art assets, are generated illustrations, and are not scored.
-        (c) Across 55 tasks, PlayCompass gains 14.0 points over Native and outperforms the fixed-rubric loop by 5.4 points with 32% lower median billable token use (task means over two development runs for PlayCompass and the fixed-rubric loop).</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section class="soft abstract">
-  <div class="wrap">
-    <h2>Abstract</h2>
-    <p>Coding agents can turn text briefs into playable games whose initial builds often lack content depth and visual polish. A fixed rubric can miss opportunities for improvement that emerge as a game changes, and short gameplay recordings can omit the states needed to verify an improvement.</p>
-    <p>We present <b>PlayCompass</b>, a training-free framework for recursive game development that pairs a fixed anchor rubric for core requirements with an evolving rubric for improvement targets. Each round, PlayCompass uses gameplay frames from the current build to propose new targets and check which targets have been met. It ranks open targets using a theme library distilled from scored tasks outside the evaluation set and frozen before evaluation. After each accepted revision, showcase demos capture the core loop and changes to inform the next rubric update.</p>
-    <p>On 55 GameCraft-Bench tasks with one model in every role, PlayCompass improves the native coding agent on every task, by 14.0 points on average, and outperforms a fixed-rubric loop by 5.4 points with 32% fewer tokens; human raters prefer its games on 25 of 30 tasks.</p>
-  </div>
-</section>
+</div>
 
 <section>
-  <div class="wrap">
-    <h2>Method</h2>
-    <figure class="framed">
-      <img src="static/images/pipeline.webp" alt="PlayCompass pipeline: play and inspect, evolve rubric, revise, present" width="2400" height="1048" loading="lazy">
-      <figcaption><b>PlayCompass evolves the game and its target rubric together.</b> Gameplay frames guide target proposal and review, and a frozen theme library guides target proposal and ranking. The designer turns selected criteria into a development plan and an acceptance contract that specifies what should appear on screen and how to reach it. Showcase replays from the retained build provide fresh visual evidence for the next rubric update. In round 3 of <code>rhythm-garden</code>, similar result cards (left) motivate target #11 (center); Water Waltz and Birdsong Echo replays (right) show distinct result-card illustrations in at least two activities, satisfying the criterion. The gray panel shows generated illustrations, not results.</figcaption>
+  <div class="container">
+    <figure class="shadow-card reveal">
+      <img src="assets/teaser.webp" alt="PlayCompass overview: evolving rubrics, game evolution over three rounds, and quantitative results">
+      <figcaption>
+        <b>PlayCompass refines a game together with its target rubric.</b>
+        (a) Each round replays the build, checks and ranks rubric targets on new gameplay frames, and revises the game; Fixed-Verify keeps one rubric throughout.
+        (b) Two games from the Native build to three PlayCompass rounds; the art-asset column is an unscored illustration.
+        (c) Mean official score and median tokens over 55 tasks (top), and category scores against Native and Fixed-Verify (bottom).
+      </figcaption>
     </figure>
-    <ol class="steps">
-      <li><b>Anchor rubric.</b> A fixed rubric written from the game brief keeps the core requirements in view and guides repairs.</li>
-      <li><b>Evolving rubric.</b> Each round, a reviewer reads gameplay frames from the current build, proposes new improvement targets, and checks which open targets are met. Each pass or fail cites supporting frames or log lines.</li>
-      <li><b>Theme library.</b> Open targets are ranked with 23 reusable, genre-tagged themes. The themes come from comparing higher- and lower-scoring versions of public tasks outside the evaluation set, and the library is frozen before evaluation.</li>
-      <li><b>Revise and present.</b> The coding agent pursues the selected targets. After each accepted revision, a presenter records showcase demos of the core loop and the visible changes, and their replays supply the evidence for the next rubric update.</li>
-    </ol>
-  </div>
-</section>
-
-<section class="soft">
-  <div class="wrap">
-    <h2>Results</h2>
-    <div class="stats">
-      <div class="stat"><b>+14.0</b><span>points over the native coding agent, which improves on all 55 tasks</span></div>
-      <div class="stat"><b>+5.4</b><span>points over Fixed-Verify, a fixed-rubric refinement loop</span></div>
-      <div class="stat"><b>&minus;32%</b><span>median billable tokens per task compared with Fixed-Verify</span></div>
-      <div class="stat"><b>25 / 30</b><span>tasks preferred by human raters in a blind video study</span></div>
+    <div class="highlights reveal">
+      <div class="hl"><div class="num">+14.0</div><div class="lab">over the native coding agent</div></div>
+      <div class="hl"><div class="num">+5.4</div><div class="lab">over a fixed-rubric loop</div></div>
+      <div class="hl"><div class="num">&minus;32%</div><div class="lab">tokens vs. the fixed-rubric loop</div></div>
+      <div class="hl"><div class="num">+10.8</div><div class="lab">art &amp; presentation over the fixed-rubric loop</div></div>
     </div>
-    <figure class="framed">
-      <img src="static/images/radar_main.webp" alt="Category profiles of final versions and of PlayCompass after each round" width="2400" height="1217" loading="lazy">
-      <figcaption><b>Category profiles</b> (task means, points; each axis spans 20 points). (a) Final versions on the 55 main tasks; numbers give PlayCompass minus Fixed-Verify. (b) PlayCompass after each round on the 24 ablation tasks; numbers give final minus start.</figcaption>
+  </div>
+</section>
+
+<section class="alt" id="abstract">
+  <div class="container">
+    <h2>Abstract</h2>
+    <div class="abstract reveal">
+      <p>
+        Coding agents can turn text briefs into playable games whose initial builds often lack content depth and visual polish.
+        A fixed rubric can miss opportunities for improvement that emerge as a game changes, and short gameplay recordings can omit the states needed to verify an improvement.
+        We present <b>PlayCompass</b>, a training-free framework for recursive game development that pairs a fixed anchor rubric for core requirements with an evolving rubric for improvement targets.
+        Each round, PlayCompass uses gameplay frames from the current build to propose new targets and check which targets have been met.
+        It ranks open targets using a theme library distilled from scored tasks outside the evaluation set and frozen before evaluation.
+        After each accepted revision, showcase demos capture the core loop and changes to inform the next rubric update.
+        On 55 GameCraft-Bench tasks with one model in every role, PlayCompass improves the native coding agent on every task, by 14.0 points on average, and outperforms a fixed-rubric loop by 5.4 points with 32% fewer tokens.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="method" id="method">
+  <div class="container">
+    <h2>Method</h2>
+    <figure class="shadow-card reveal">
+      <img src="assets/pipeline.webp" alt="PlayCompass round: play and inspect, evolve the target rubric, develop the game" loading="lazy">
+      <figcaption>
+        <b>One PlayCompass round.</b>
+        <b>Play and inspect.</b> The current build is replayed; screenshots and logs show what the game looks like, and failed anchor checks are sent for repair.
+        <b>Evolve the target rubric.</b> Guided by a frozen theme library, the rubric carries open targets, proposes new ones, marks met targets on gameplay frames, and keeps up to eight ranked items.
+        <b>Develop the game.</b> The coding agent plans and makes edits, every build that runs is kept, and showcase demos supply new evidence for the next round.
+      </figcaption>
     </figure>
   </div>
 </section>
 
+<section class="arcade-sec" id="play">
+  <div class="container xwide">
+    <h2>Play the Games</h2>
+    <p class="lead">Six showcase builds that run in the browser, no install. They are <b>not</b> the scored versions. Click a game below to bring it up front.</p>
+    <div class="arcade reveal">
+      <div class="feature">
+        <div class="stage-wrap">
+          <div class="stage" id="gStage">
+            <img class="shot on" id="shotA" src="assets/play/void-patrol-bilingual_hd.webp" alt="Void Patrol gameplay">
+            <img class="shot" id="shotB" alt="">
+            <iframe id="gFrame" title="Game" allow="autoplay; fullscreen; gamepad" allowfullscreen hidden></iframe>
+            <div class="scan" aria-hidden="true"></div>
+            <button class="bigplay" id="gBig" aria-label="Play Void Patrol"><span aria-hidden="true">&#9654;</span></button>
+          </div>
+        </div>
+        <aside class="panel" id="gPanel" aria-live="polite">
+          <div class="tagrow"><span class="lvl"><span id="gIdx">01</span> / 06</span><span class="chip" id="gGenre">Shooter</span></div>
+          <h3 id="gName">Void Patrol</h3>
+          <p class="desc" id="gDesc">Dodge bullet patterns and take down layered bosses. Rookie mode fires for you, so you can focus on dodging.</p>
+          <div class="ctl-h">Controls</div>
+          <ul class="ctl" id="gCtl"><li><kbd>WASD / ←↑↓→</kbd><span>Move</span></li><li><kbd>B</kbd><span>Clear bullets</span></li><li><kbd>P</kbd><span>Pause</span></li></ul>
+          <div class="acts">
+            <button class="btn btn-play" id="gPlay"><span aria-hidden="true">&#9654;</span> Play now</button>
+            <a class="btn btn-glass" id="gTab" href="assets/play/void-patrol-bilingual/index.html" target="_blank" rel="noopener">New tab &#8599;</a>
+          </div>
+          <div class="nowp" id="gPlaying" hidden>
+            <span class="nowl"><i class="dot" aria-hidden="true"></i>Now playing</span>
+            <span class="pbtns"><button class="x" id="gFull">Fullscreen</button><button class="x" id="gStop">&#10005; Exit game</button></span>
+          </div>
+          <p class="note2">Press <b>F2</b> in a game for English. Click inside the game once to turn on sound.</p>
+          <div class="cyc" aria-hidden="true"><span id="gCyc"></span></div>
+        </aside>
+      </div>
+      <div class="roster" id="roster" aria-label="More games"></div>
+    </div>
+  </div>
+</section>
 
-<section class="soft">
-  <div class="wrap">
+<section id="results">
+  <div class="container">
+    <h2>Comparison with Baselines</h2>
+    <p class="lead oneline">55 GameCraft-Bench tasks across 15 genres; every method uses the same model and starts from the same Native game.</p>
+    <div class="card table-wrap reveal">
+      <table class="sota">
+        <thead>
+          <tr><th>Method</th><th>Overall</th><th>Core mech.<small>&times;0.15</small></th><th>Content depth<small>&times;0.35</small></th><th>Func. visuals<small>&times;0.15</small></th><th>Art &amp; pres.<small>&times;0.35</small></th><th>Tokens</th><th>Hours</th></tr>
+        </thead>
+        <tbody>
+          <tr class="grp"><td colspan="8">Single pass</td></tr>
+          <tr><td>Native (Codex)</td><td>52.6</td><td>69.5</td><td>47.7</td><td>50.9</td><td>50.8</td><td><b>0.12M</b></td><td>&ndash;</td></tr>
+          <tr><td>Native+Demos</td><td>56.5</td><td>76.5</td><td>52.4</td><td>56.3</td><td>52.1</td><td>0.28M</td><td><b>0.7</b></td></tr>
+          <tr class="grp"><td colspan="8">Iterative development</td></tr>
+          <tr><td>Fixed-Verify</td><td>61.2</td><td>78.5</td><td>58.1</td><td>59.8</td><td>57.3</td><td>2.62M</td><td>2.5</td></tr>
+          <tr class="ours"><td>PlayCompass (ours)</td><td><b>66.6</b></td><td><b>81.2</b></td><td><b>59.8</b></td><td><b>63.9</b></td><td><b>68.1</b></td><td>1.77M</td><td>1.7</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Task means over two development runs for PlayCompass and Fixed-Verify. Tokens: median billable tokens per task. PlayCompass &minus; Fixed-Verify: +5.4 [3.1, 7.9], W/T/L 40/0/15.</p>
+
+    <details class="card more reveal">
+      <summary>Ablations</summary>
+      <p class="lead small">PlayCompass &minus; variant on 24 tasks, with paired 95% bootstrap CIs. Positive values mean PlayCompass scores higher.</p>
+      <div class="table-wrap">
+        <table class="sota">
+          <thead><tr><th>Variant</th><th>&Delta; overall</th><th>95% CI</th><th>&Delta; art</th></tr></thead>
+          <tbody>
+            <tr class="grp"><td colspan="4">Components of PlayCompass</td></tr>
+            <tr><td>Frames hidden</td><td>+6.1</td><td>[3.6, 8.6]</td><td>+6.0</td></tr>
+            <tr><td>Anchor only (no evolution)</td><td>+4.7</td><td>[1.5, 8.0]</td><td>+6.8</td></tr>
+            <tr><td>One-shot targets</td><td>+4.8</td><td>[2.0, 7.7]</td><td>+7.1</td></tr>
+            <tr><td>No theme library</td><td>+4.6</td><td>[2.3, 7.1]</td><td>+6.8</td></tr>
+            <tr class="grp"><td colspan="4">Verified loops</td></tr>
+            <tr><td>Evolving-Verify</td><td>+6.4</td><td>[3.0, 10.2]</td><td>+10.8</td></tr>
+            <tr><td>Fixed-Verify</td><td>+7.8</td><td>[4.0, 12.1]</td><td>+12.3</td></tr>
+            <tr class="grp"><td colspan="4">Published systems, our setting</td></tr>
+            <tr><td>RSIGame (official code)</td><td>+11.7</td><td>[8.6, 15.1]</td><td>+12.2</td></tr>
+            <tr><td>RGC (official code)</td><td>+12.5</td><td>[9.4, 15.7]</td><td>+11.8</td></tr>
+            <tr><td>Native+Demos</td><td>+9.8</td><td>[7.2, 12.8]</td><td>+13.7</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">The comparison with RSIGame and RGC reflects our setting, not their original setups.</p>
+    </details>
+
+    <details class="card more reveal">
+      <summary>Robustness of the gain over Fixed-Verify</summary>
+      <p class="lead small">PlayCompass &minus; Fixed-Verify, overall score with 95% bootstrap CIs. Positive values mean PlayCompass scores higher.</p>
+      <div class="table-wrap">
+        <table class="sota">
+          <thead><tr><th>Setting</th><th>Tasks</th><th>&Delta; overall</th><th>95% CI</th><th>W/T/L</th></tr></thead>
+          <tbody>
+            <tr><td>Main comparison</td><td>55</td><td>+5.4</td><td>[3.1, 7.9]</td><td>40/0/15</td></tr>
+            <tr><td>Outside the design tasks</td><td>26</td><td>+6.0</td><td>[2.8, 9.7]</td><td>19/0/7</td></tr>
+            <tr class="grp"><td colspan="5">Native-score tertile</td></tr>
+            <tr><td>Low</td><td>20</td><td>+9.3</td><td>[4.7, 14.6]</td><td>16/0/4</td></tr>
+            <tr><td>Mid</td><td>18</td><td>+3.2</td><td>[&minus;0.3, 6.8]</td><td>10/0/8</td></tr>
+            <tr><td>High</td><td>17</td><td>+3.0</td><td>[1.4, 4.7]</td><td>14/0/3</td></tr>
+            <tr class="grp"><td colspan="5">Weights and judges</td></tr>
+            <tr><td>Equal category weights</td><td>55</td><td>+4.8</td><td>[2.6, 7.4]</td><td>40/0/15</td></tr>
+            <tr><td>Without art &amp; presentation</td><td>55</td><td>+2.5</td><td>[0.2, 5.0]</td><td>34/0/21</td></tr>
+            <tr><td>Judge: Gemini-2.5-Flash</td><td>55</td><td>+3.3</td><td>[0.9, 5.8]</td><td>36/1/18</td></tr>
+            <tr><td>Judge: Gemini-3-Flash</td><td>55</td><td>+2.3</td><td>[&minus;0.02, 4.7]</td><td>33/0/22</td></tr>
+            <tr class="grp"><td colspan="5">Other benchmark</td></tr>
+            <tr><td>SWE-Game</td><td>12</td><td>+5.2</td><td>[0.2, 10.2]</td><td>9/0/3</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section class="alt" id="examples">
+  <div class="container xwide">
+    <h2>Examples</h2>
+    <p class="lead">Drag the handle <b>right</b> to reveal more of PlayCompass and <b>left</b> to see the start. It compares the shared start (Native+Demos) and PlayCompass's final build at the same moment of the <b>same recorded inputs</b>. Scores are official.</p>
+    <div class="cases">
+      <article class="case reveal">
+        <div class="cmp wide" style="--pos:65%">
+          <img src="assets/ex/station_pc.webp" alt="PlayCompass: Space station" loading="lazy">
+          <img class="top" src="assets/ex/station_start.webp" alt="Start: Space station" loading="lazy">
+          <span class="tag l">START</span><span class="tag r">PLAYCOMPASS</span>
+          <div class="handle" aria-hidden="true"></div>
+          <div class="hint" aria-hidden="true"><span class="hr">&#9664; Start</span><span class="hl">PlayCompass &#9654;</span></div>
+          <input type="range" min="0" max="100" value="65" aria-label="Slide right for PlayCompass, left for Start">
+        </div>
+        <div class="case-body">
+          <h3>Space station</h3>
+          <p class="prompt-text">Station panels gain room illustrations, a framed hull outline and crew portraits.</p>
+          <p class="scores"><span>Score</span><b class="s-b">Start 57.3</b><b class="s-f">PlayCompass 77.2</b></p>
+        </div>
+      </article>
+      <article class="case reveal">
+        <div class="cmp wide" style="--pos:65%">
+          <img src="assets/ex/paradox_pc.webp" alt="PlayCompass: Time paradox" loading="lazy">
+          <img class="top" src="assets/ex/paradox_start.webp" alt="Start: Time paradox" loading="lazy">
+          <span class="tag l">START</span><span class="tag r">PLAYCOMPASS</span>
+          <div class="handle" aria-hidden="true"></div>
+          <div class="hint" aria-hidden="true"><span class="hr">&#9664; Start</span><span class="hl">PlayCompass &#9654;</span></div>
+          <input type="range" min="0" max="100" value="65" aria-label="Slide right for PlayCompass, left for Start">
+        </div>
+        <div class="case-body">
+          <h3>Time paradox</h3>
+          <p class="prompt-text">A bare schematic becomes an illustrated observatory with characters and props.</p>
+          <p class="scores"><span>Score</span><b class="s-b">Start 34.2</b><b class="s-f">PlayCompass 67.2</b></p>
+        </div>
+      </article>
+      <article class="case reveal">
+        <div class="cmp wide" style="--pos:65%">
+          <img src="assets/ex/potion_pc.webp" alt="PlayCompass: Potion shop" loading="lazy">
+          <img class="top" src="assets/ex/potion_start.webp" alt="Start: Potion shop" loading="lazy">
+          <span class="tag l">START</span><span class="tag r">PLAYCOMPASS</span>
+          <div class="handle" aria-hidden="true"></div>
+          <div class="hint" aria-hidden="true"><span class="hr">&#9664; Start</span><span class="hl">PlayCompass &#9654;</span></div>
+          <input type="range" min="0" max="100" value="65" aria-label="Slide right for PlayCompass, left for Start">
+        </div>
+        <div class="case-body">
+          <h3>Potion shop</h3>
+          <p class="prompt-text">Customer portraits, hanging herbs and a brewing bench join the same order board.</p>
+          <p class="scores"><span>Score</span><b class="s-b">Start 52.2</b><b class="s-f">PlayCompass 70.0</b></p>
+        </div>
+      </article>
+      <article class="case reveal">
+        <div class="cmp wide" style="--pos:65%">
+          <img src="assets/ex/beatdungeon_pc.webp" alt="PlayCompass: Beat dungeon" loading="lazy">
+          <img class="top" src="assets/ex/beatdungeon_start.webp" alt="Start: Beat dungeon" loading="lazy">
+          <span class="tag l">START</span><span class="tag r">PLAYCOMPASS</span>
+          <div class="handle" aria-hidden="true"></div>
+          <div class="hint" aria-hidden="true"><span class="hr">&#9664; Start</span><span class="hl">PlayCompass &#9654;</span></div>
+          <input type="range" min="0" max="100" value="65" aria-label="Slide right for PlayCompass, left for Start">
+        </div>
+        <div class="case-body">
+          <h3>Beat dungeon</h3>
+          <p class="prompt-text">The empty beat grid becomes a tiled dungeon floor with torches and enemy sprites.</p>
+          <p class="scores"><span>Score</span><b class="s-b">Start 49.1</b><b class="s-f">PlayCompass 58.5</b></p>
+        </div>
+      </article>
+      <article class="case reveal">
+        <div class="cmp wide" style="--pos:65%">
+          <img src="assets/ex/valkyrie_pc.webp" alt="PlayCompass: Thunder Valkyrie" loading="lazy">
+          <img class="top" src="assets/ex/valkyrie_start.webp" alt="Start: Thunder Valkyrie" loading="lazy">
+          <span class="tag l">START</span><span class="tag r">PLAYCOMPASS</span>
+          <div class="handle" aria-hidden="true"></div>
+          <div class="hint" aria-hidden="true"><span class="hr">&#9664; Start</span><span class="hl">PlayCompass &#9654;</span></div>
+          <input type="range" min="0" max="100" value="65" aria-label="Slide right for PlayCompass, left for Start">
+        </div>
+        <div class="case-body">
+          <h3>Thunder Valkyrie</h3>
+          <p class="prompt-text">Flowing energy lanes and a planet backdrop behind the same enemy wave.</p>
+          <p class="scores"><span>Score</span><b class="s-b">Start 62.9</b><b class="s-f">PlayCompass 73.1</b></p>
+        </div>
+      </article>
+      <article class="case reveal">
+        <div class="cmp wide" style="--pos:65%">
+          <img src="assets/ex/dollhouse_pc.webp" alt="PlayCompass: Dollhouse" loading="lazy">
+          <img class="top" src="assets/ex/dollhouse_start.webp" alt="Start: Dollhouse" loading="lazy">
+          <span class="tag l">START</span><span class="tag r">PLAYCOMPASS</span>
+          <div class="handle" aria-hidden="true"></div>
+          <div class="hint" aria-hidden="true"><span class="hr">&#9664; Start</span><span class="hl">PlayCompass &#9654;</span></div>
+          <input type="range" min="0" max="100" value="65" aria-label="Slide right for PlayCompass, left for Start">
+        </div>
+        <div class="case-body">
+          <h3>Dollhouse</h3>
+          <p class="prompt-text">Light shafts, drifting dust and extra props fill the same attic room.</p>
+          <p class="scores"><span>Score</span><b class="s-b">Start 60.4</b><b class="s-f">PlayCompass 67.3</b></p>
+        </div>
+      </article>
+      <article class="case reveal">
+        <div class="cmp wide" style="--pos:65%">
+          <img src="assets/ex/mech_pc.webp" alt="PlayCompass: Mech sortie" loading="lazy">
+          <img class="top" src="assets/ex/mech_start.webp" alt="Start: Mech sortie" loading="lazy">
+          <span class="tag l">START</span><span class="tag r">PLAYCOMPASS</span>
+          <div class="handle" aria-hidden="true"></div>
+          <div class="hint" aria-hidden="true"><span class="hr">&#9664; Start</span><span class="hl">PlayCompass &#9654;</span></div>
+          <input type="range" min="0" max="100" value="65" aria-label="Slide right for PlayCompass, left for Start">
+        </div>
+        <div class="case-body">
+          <h3>Mech sortie</h3>
+          <p class="prompt-text">A textured battlefield with a rail track, debris and explosions under the same escort run.</p>
+          <p class="scores"><span>Score</span><b class="s-b">Start 64.8</b><b class="s-f">PlayCompass 71.8</b></p>
+        </div>
+      </article>
+      <article class="case reveal">
+        <div class="cmp wide" style="--pos:65%">
+          <img src="assets/ex/skyislands_pc.webp" alt="PlayCompass: Sky islands" loading="lazy">
+          <img class="top" src="assets/ex/skyislands_start.webp" alt="Start: Sky islands" loading="lazy">
+          <span class="tag l">START</span><span class="tag r">PLAYCOMPASS</span>
+          <div class="handle" aria-hidden="true"></div>
+          <div class="hint" aria-hidden="true"><span class="hr">&#9664; Start</span><span class="hl">PlayCompass &#9654;</span></div>
+          <input type="range" min="0" max="100" value="65" aria-label="Slide right for PlayCompass, left for Start">
+        </div>
+        <div class="case-body">
+          <h3>Sky islands</h3>
+          <p class="prompt-text">A named boss with a portrait, grassy islands and trees on the same first journey.</p>
+          <p class="scores"><span>Score</span><b class="s-b">Start 42.9</b><b class="s-f">PlayCompass 50.2</b></p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="bibtex">
+  <div class="container">
     <h2>BibTeX</h2>
-<pre><code>@misc{zhai2026playcompassrecursiveselfimprovementgame,
+<pre><button class="copy" onclick="navigator.clipboard.writeText(document.getElementById('bib').innerText);this.textContent='Copied'">Copy</button><code id="bib">@misc{zhai2026playcompassrecursiveselfimprovementgame,
       title={PlayCompass: Recursive Self-Improvement for Game Generation with Visually Grounded Evolving Rubrics}, 
       author={Fuxiang Zhai and Sixiang Chen and Tengjun Huang and Lei Zhu},
       year={2026},
@@ -175,9 +815,218 @@
   </div>
 </section>
 
-<footer class="wrap">
-  &copy; 2026 The PlayCompass Authors. Released under the <a href="https://github.com/fuxiangzhai/PlayCompass/blob/main/LICENSE">Apache License 2.0</a>.
+<footer>
+  &copy; 2026 The PlayCompass authors. Released under the <a href="https://github.com/fuxiangzhai/PlayCompass/blob/main/LICENSE">Apache License 2.0</a>.
 </footer>
 
+<script>
+  // ---------- example cards: expandable prompts ----------
+  document.querySelectorAll(".prompt-text").forEach(p => {
+    if (p.scrollHeight <= p.clientHeight + 2) return;
+    const b = document.createElement("button");
+    b.className = "more-btn"; b.type = "button"; b.textContent = "Full prompt";
+    b.addEventListener("click", () => { const o = p.classList.toggle("open"); b.textContent = o ? "Show less" : "Full prompt"; });
+    p.after(b);
+  });
+  // ---------- scroll progress + reveal ----------
+  const bar = document.getElementById("progress");
+  const onScroll = () => {
+    const h = document.documentElement;
+    bar.style.width = (100 * h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) + "%";
+  };
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    }), { rootMargin: "0px 0px -8% 0px" });
+    document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+  } else {
+    document.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
+  }
+
+  // ---------- hero: twinkling stars + floating pixel sprites ----------
+  (() => {
+    const cv = document.getElementById("latents");
+    if (!cv) return;
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const ctx = cv.getContext("2d"), hero = cv.parentElement;
+    const ART = {
+      heart: [".XX.XX.", "XXXXXXX", "XXXXXXX", ".XXXXX.", "..XXX..", "...X..."],
+      coin:  ["..XXX..", ".XXXXX.", "XX.X.XX", "XX.X.XX", "XX.X.XX", ".XXXXX.", "..XXX.."],
+      gem:   [".XXXXX.", "XXXXXXX", ".XXXXX.", "..XXX..", "...X..."],
+      star:  ["...X...", "..XXX..", "XXXXXXX", ".XXXXX.", "..X.X..", ".X...X."],
+      pad:   [".XXXXXXXXX.", "XX.XXXXX.XX", "X...XXX.X.X", "XX.XXXXX.XX", "XXXX...XXXX", "XXX.....XXX"],
+      arrow: ["...X...", "..XXX..", ".XXXXX.", "XXXXXXX", "..XXX..", "..XXX..", "..XXX.."],
+      plus:  [".X.", "XXX", ".X."]
+    };
+    const KINDS = [["heart", "#ff7aa8"], ["coin", "#f5c15a"], ["gem", "#7fd6ff"], ["star", "#ffdf8f"], ["pad", "#9b8cff"], ["arrow", "#5b9bff"], ["plus", "#cfc6ff"]];
+    let W = 0, H = 0, dpr = 1, stars = [], sprites = [], running = true, raf = 0, mx = 0, my = 0, t = 0;
+    const size = () => {
+      dpr = Math.min(2, devicePixelRatio || 1); W = hero.clientWidth; H = hero.clientHeight;
+      cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      stars = Array.from({ length: Math.round(W * H / 9000) }, () => ({ x: Math.random() * W, y: Math.random() * H * .78, s: Math.random() < .2 ? 2 : 1, p: Math.random() * 6.28, f: .6 + Math.random() * 1.6 }));
+      const n = W < 700 ? 9 : 16;
+      sprites = Array.from({ length: n }, (_, i) => { const [k, c] = KINDS[i % KINDS.length];
+        return { k, c, x: Math.random() * W, y: Math.random() * H, px: W < 700 ? 2 : 3 + (Math.random() < .35 ? 1 : 0), vy: .12 + Math.random() * .22, ph: Math.random() * 6.28, z: .4 + Math.random() * .8, a: .35 + Math.random() * .4 }; });
+    };
+    const drawSprite = sp => {
+      const g = ART[sp.k], px = sp.px, w = g[0].length * px, h = g.length * px;
+      const x = Math.round(sp.x + Math.sin(t * .6 + sp.ph) * 10 + mx * 18 * sp.z - w / 2), y = Math.round(sp.y + my * 12 * sp.z - h / 2);
+      const mid = Math.abs(sp.x - W / 2) < Math.min(420, W * .36) && sp.y > H * .12 && sp.y < H * .72;
+      const al = sp.a * (mid ? .18 : 1);
+      ctx.globalAlpha = al; ctx.fillStyle = sp.c;
+      for (let r = 0; r < g.length; r++) for (let c = 0; c < g[r].length; c++) if (g[r][c] === "X") ctx.fillRect(x + c * px, y + r * px, px, px);
+      ctx.globalAlpha = al * .25; ctx.fillRect(x - 2, y - 2, w + 4, h + 4); ctx.globalAlpha = 1;
+    };
+    const frame = () => {
+      ctx.clearRect(0, 0, W, H); t += 1 / 60;
+      ctx.fillStyle = "#fff";
+      for (const s of stars) { ctx.globalAlpha = .25 + .6 * (.5 + .5 * Math.sin(t * s.f + s.p)); ctx.fillRect(s.x + mx * 4, s.y + my * 3, s.s, s.s); }
+      ctx.globalAlpha = 1;
+      for (const sp of sprites) { if (!still) { sp.y -= sp.vy; if (sp.y < -40) { sp.y = H + 30; sp.x = Math.random() * W; } } drawSprite(sp); }
+      if (running && !still) raf = requestAnimationFrame(frame);
+    };
+    hero.addEventListener("pointermove", e => { const r = hero.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width - .5; my = (e.clientY - r.top) / r.height - .5; });
+    size(); frame();
+    let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { size(); if (still) frame(); }, 150); });
+    if (!still) new IntersectionObserver(([e]) => {
+      const vis = e.isIntersecting && !document.hidden;
+      if (vis && !running) { running = true; raf = requestAnimationFrame(frame); }
+      if (!vis) { running = false; cancelAnimationFrame(raf); }
+    }).observe(hero);
+  })();
+  // ---------- nav: show after hero, highlight current section ----------
+  const nav = document.getElementById("topnav"), heroEl = document.querySelector(".hero");
+  const navLinks = [...nav.querySelectorAll(".links a")];
+  const secs = navLinks.map(a => document.querySelector(a.getAttribute("href")));
+  const onNav = () => {
+    nav.classList.toggle("show", heroEl.getBoundingClientRect().bottom < 60);
+    let cur = -1; secs.forEach((el, i) => { if (el && el.getBoundingClientRect().top < 140) cur = i; });
+    navLinks.forEach((a, i) => a.classList.toggle("active", i === cur));
+  };
+  addEventListener("scroll", onNav, { passive: true }); onNav();
+
+  // ---------- before/after sliders ----------
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll(".cmp").forEach(c => {
+    const r = c.querySelector("input");
+    const set = v => { v = +v; c.style.setProperty("--pos", v + "%"); r.value = v; c.classList.toggle("edge", v < 24 || v > 76); };
+    set(r.value);
+    r.addEventListener("input", () => set(r.value));
+    // hide the direction hint a moment after the reader starts dragging
+    r.addEventListener("pointerup", () => setTimeout(() => c.classList.add("used"), 1200));
+    if (reduce || !("IntersectionObserver" in window)) return;
+    // one gentle sweep the first time a card scrolls into view, to hint that it can be dragged
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return; io.disconnect();
+      const t0 = performance.now(), dur = 1600;
+      const tick = t => { const k = Math.min(1, (t - t0) / dur);
+        if (r.dataset.touched) return;
+        set(65 + 25 * Math.sin(k * Math.PI)); if (k < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    }, { threshold: .6 });
+    io.observe(c);
+    r.addEventListener("pointerdown", () => r.dataset.touched = 1);
+  });
+
+  // ---------- count-up for highlight numbers ----------
+  if (!reduce && "IntersectionObserver" in window) document.querySelectorAll(".hl .num").forEach(el => {
+    const raw = el.textContent.trim(), sign = raw[0] === "+" || raw[0] === "\u2212" ? raw[0] : "", suf = raw.endsWith("%") ? "%" : "";
+    const target = parseFloat(raw.replace(/[^0-9.]/g, "")), dec = (raw.replace("%", "").split(".")[1] || "").length;
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return; io.disconnect();
+      const t0 = performance.now(), dur = 1200;
+      const tick = t => { const k = Math.min(1, (t - t0) / dur), v = target * (1 - Math.pow(1 - k, 3));
+        el.textContent = sign + v.toFixed(dec) + suf; if (k < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    }, { threshold: .6 });
+    io.observe(el);
+  });
+
+  // ---------- arcade: featured game + five more; hover one to bring it up front ----------
+  (() => {
+    const G = [["void-patrol-bilingual", "Void Patrol", "Shooter", "Dodge bullet patterns and take down layered bosses. Rookie mode fires for you, so you can focus on dodging.", [["WASD / ←↑↓→", "Move"], ["B", "Clear bullets"], ["P", "Pause"]]], ["concrete-flow-v7", "Concrete Flow", "Sports", "Skate a neon park and chain ollies, kickflips and grinds to clear career goals.", [["← →", "Move"], ["Space", "Ollie"], ["K", "Kickflip"], ["G", "Grind"]]], ["rhythm-garden-bilingual", "Rhythm Garden", "Rhythm", "Nine short activities: hit the beat to grow the garden, with gentle timing and a count-in.", [["Space", "Tap / hold"], ["A S D F", "Lanes"], ["P", "Pause"]]], ["potion-craft-bilingual", "Potion Craft", "Roguelike", "Fill orders, discover recipes on the ingredient map and keep the shop alive for five days.", [["Mouse", "Select"], ["Space", "Bottle"], ["F2", "Settings"]]], ["apex-drift-bilingual", "Apex Drift", "Racing", "Arcade circuits with checkpoints, drift boosts and medals. Driving assist is on by default.", [["←↑→↓", "Drive"], ["Space", "Drift"], ["R", "Restart"]]], ["willow-reel-bilingual", "Willow & Reel", "Sports", "Cast, hook and reel against line tension across lakes, gear upgrades and tournaments.", [["Space", "Cast / hold to reel"], ["P", "Pause"]]]];
+    const $ = id => document.getElementById(id);
+    const stage = $("gStage"), frame = $("gFrame"), roster = $("roster"), panel = $("gPanel"), cyc = $("gCyc");
+    const shots = [$("shotA"), $("shotB")];
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const CYCLE = 5500, MOVE = reduce ? 0 : 400;
+    let front = 0, cur = 0, playing = false, attract = false, hovering = false, busy = false, timer = 0, inView = false;
+    let slots = [1, 2, 3, 4, 5];
+    const url = i => `assets/play/${G[i][0]}/index.html`, hd = i => `assets/play/${G[i][0]}_hd.webp`, thumb = i => `assets/play/${G[i][0]}.webp`;
+    const esc = t => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    const num = i => String(i + 1).padStart(2, "0");
+    const cardHTML = i => `<span class="cimg"><img src="${thumb(i)}" alt=""></span><span class="cmeta"><i>${num(i)}</i><b>${esc(G[i][1])}</b><em>${G[i][2]}</em></span>`;
+    roster.innerHTML = slots.map(i => `<button class="cart" aria-label="Bring ${esc(G[i][1])} to the front">${cardHTML(i)}</button>`).join("");
+    const carts = [...roster.children];
+
+    const setPanel = i => {
+      const [k, n, g, d, c] = G[i];
+      $("gIdx").textContent = num(i); $("gGenre").textContent = g; $("gName").textContent = n; $("gDesc").textContent = d;
+      $("gCtl").innerHTML = c.map(([key, act]) => `<li><kbd>${esc(key)}</kbd><span>${esc(act)}</span></li>`).join("");
+      $("gTab").href = url(i); $("gBig").setAttribute("aria-label", "Play " + n);
+    };
+    const setStage = i => {
+      const back = shots[1 - front], done = () => { back.classList.add("on"); shots[front].classList.remove("on"); front = 1 - front; };
+      back.onload = done; back.src = hd(i); back.alt = G[i][1] + " gameplay";
+      if (back.complete && back.naturalWidth) { back.onload = null; done(); }
+    };
+    const fly = (src, from, to, cls) => {
+      const f = document.createElement("img"); f.src = src; f.className = "flyer " + cls; f.alt = "";
+      Object.assign(f.style, { left: from.left + "px", top: from.top + "px", width: from.width + "px", height: from.height + "px" });
+      document.body.appendChild(f); f.getBoundingClientRect();
+      requestAnimationFrame(() => Object.assign(f.style, { left: to.left + "px", top: to.top + "px", width: to.width + "px", height: to.height + "px" }));
+      setTimeout(() => f.remove(), MOVE + 160);
+    };
+    const swap = s => {
+      if (busy || s < 0) return; busy = true;
+      const j = slots[s], old = cur, card = carts[s];
+      if (!reduce) {
+        const cr = card.querySelector(".cimg").getBoundingClientRect(), sr = stage.getBoundingClientRect();
+        fly(thumb(j), cr, sr, "up"); fly(hd(old), sr, cr, "down"); card.classList.add("leaving");
+      }
+      slots[s] = old; cur = j; panel.classList.add("swap");
+      setTimeout(() => {
+        setStage(j); setPanel(j); panel.classList.remove("swap");
+        card.innerHTML = cardHTML(old); card.setAttribute("aria-label", "Bring " + G[old][1] + " to the front");
+        card.classList.remove("leaving"); card.classList.add("pop"); setTimeout(() => card.classList.remove("pop"), 450);
+        busy = false;
+      }, MOVE);
+    };
+
+    const restartCycle = () => {
+      clearTimeout(timer); cyc.classList.remove("run");
+      if (!attract || playing || hovering || !inView) return;
+      void cyc.offsetWidth; cyc.classList.add("run");
+      timer = setTimeout(() => { swap(slots.indexOf((cur + 1) % G.length)); setTimeout(restartCycle, MOVE + 20); }, CYCLE);
+    };
+    const stopAttract = () => { attract = false; restartCycle(); };
+
+    const play = () => {
+      stopAttract(); playing = true; frame.hidden = false; frame.src = url(cur);
+      stage.classList.add("playing"); panel.classList.add("playing"); $("gPlaying").hidden = false; roster.classList.add("locked");
+      frame.addEventListener("load", () => frame.focus(), { once: true });
+    };
+    const stop = () => {
+      playing = false; frame.src = "about:blank"; frame.hidden = true;
+      stage.classList.remove("playing"); panel.classList.remove("playing"); $("gPlaying").hidden = true; roster.classList.remove("locked");
+    };
+
+    carts.forEach((c, s) => {
+      c.addEventListener("click", () => { stopAttract(); if (playing) stop(); swap(s); });
+    });
+    const arc = document.querySelector(".arcade");
+    arc.addEventListener("pointerenter", () => { hovering = true; restartCycle(); });
+    arc.addEventListener("pointerleave", () => { hovering = false; restartCycle(); });
+    $("gPlay").onclick = play; $("gBig").onclick = play; $("gStop").onclick = stop;
+    shots.forEach(im => im.addEventListener("click", play));
+    $("gFull").onclick = () => { (stage.requestFullscreen || stage.webkitRequestFullscreen).call(stage); frame.focus(); };
+    new IntersectionObserver(([e]) => {
+      inView = e.isIntersecting;
+      if (inView) G.forEach((g, i) => { const im = new Image(); im.src = hd(i); });
+      restartCycle();
+    }, { threshold: .35 }).observe(stage);
+  })();
+</script>
 </body>
 </html>
