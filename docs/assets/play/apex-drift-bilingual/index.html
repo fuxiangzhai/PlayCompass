@@ -197,7 +197,35 @@ const engine = new Engine(GODOT_CONFIG);
 		}
 	} else {
 		setStatusMode('progress');
-		engine.startGame({
+		// PlayCompass page: open in English by default (the game reads this file at start; F2 still switches).
+		const PC_PREF = '/userfs/godot/app_userdata/Apex Drift Circuit/showcase_preferences.cfg';
+		const pcPrefs = new Promise((resolve) => {
+			const def = '[presentation]\n\nlanguage="en"\nmusic=true\neffects=true\n';
+			let done = false;
+			const fin = (t) => { if (!done) { done = true; resolve(t); } };
+			setTimeout(() => fin(def), 1500);
+			try {
+				const q = indexedDB.open('/userfs');
+				q.onerror = () => fin(def);
+				q.onsuccess = () => {
+					const db = q.result;
+					try {
+						const g = db.transaction('FILE_DATA').objectStore('FILE_DATA').get(PC_PREF);
+						g.onerror = () => { db.close(); fin(def); };
+						g.onsuccess = () => {
+							const v = g.result;
+							let t = v && v.contents ? new TextDecoder().decode(v.contents) : '';
+							db.close();
+							if (!/^\[presentation\]/m.test(t)) t = def;
+							else if (/^language=.*$/m.test(t)) t = t.replace(/^language=.*$/m, 'language="en"');
+							else t = t.replace(/^\[presentation\]\n\n?/m, '[presentation]\n\nlanguage="en"\n');
+							fin(t);
+						};
+					} catch (e) { db.close(); fin(def); }
+				};
+			} catch (e) { fin(def); }
+		});
+		pcPrefs.then((t) => { engine.preloadFile(new TextEncoder().encode(t).buffer, PC_PREF); return engine.startGame({
 			'onProgress': function (current, total) {
 				if (current > 0 && total > 0) {
 					statusProgress.value = current;
@@ -207,7 +235,7 @@ const engine = new Engine(GODOT_CONFIG);
 					statusProgress.removeAttribute('max');
 				}
 			},
-		}).then(() => {
+		}); }).then(() => {
 			setStatusMode('hidden');
 		}, displayFailureNotice);
 	}
